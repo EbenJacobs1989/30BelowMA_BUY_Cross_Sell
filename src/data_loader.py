@@ -28,8 +28,8 @@ SUPPORTED_TIMEFRAMES = ["1d", "4h", "1h", "15m"]
 DEFAULT_LOOKBACK_DAYS = {
     "1d": 730,   # 2 years daily (~730 bars)
     "4h": 365,   # 1 year 4-hour (~2,190 bars)
-    "1h": 90,    # 3 months hourly (~2,160 bars)
-    "15m": 30    # 1 month 15-minute (~2,880 bars)
+    "1h": 365,   # 1 year hourly (~8,760 bars)
+    "15m": 365   # 1 year 15-minute (~35,040 bars)
 }
 
 

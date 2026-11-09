@@ -27,7 +27,8 @@ try:
 except Exception:
     _SEABORN = False
 
-RESULTS_DIR = "results"
+PROJECT_ROOT = os.path.dirname(__file__)
+RESULTS_DIR = os.path.join(PROJECT_ROOT, "results")
 REPORT_DIR = os.path.join(RESULTS_DIR, "trader_report")
 os.makedirs(REPORT_DIR, exist_ok=True)
 
@@ -195,13 +196,25 @@ def generate_report_for_timeframe(tf: str):
                 benchmark_df = calculate_btc_benchmark(btc_df, initial_capital=INITIAL_CAPITAL)
             # Plot dashboard directly to PDF (no intermediate file)
             fig, ax = plt.subplots(figsize=(10, 6))
-            # Re‑use the internal plotting helper logic (simplified)
-            # Plot per‑symbol equity
-            per_eq = per_res["equity_series"]
-            per_eq.plot(ax=ax, label="Per‑Symbol Optimized")
-            # Plot global equity
-            global_eq = global_res["equity_series"]
-            global_eq.plot(ax=ax, label="Global Uniform")
+            # Plot dashboard directly to PDF (no intermediate file)
+            fig, ax = plt.subplots(figsize=(10, 6))
+            # Plot per‑symbol equity curve
+            per_daily = per_res.get("daily_df")
+            if per_daily is not None and not per_daily.empty:
+                if "portfolio_equity" in per_daily.columns:
+                    per_eq_series = per_daily["portfolio_equity"]
+                else:
+                    # fallback to first numeric column
+                    per_eq_series = per_daily.select_dtypes(include=["number"]).iloc[:, 0]
+                per_eq_series.plot(ax=ax, label="Per‑Symbol Optimized")
+            # Plot global equity curve
+            global_daily = global_res.get("daily_df")
+            if global_daily is not None and not global_daily.empty:
+                if "portfolio_equity" in global_daily.columns:
+                    global_eq_series = global_daily["portfolio_equity"]
+                else:
+                    global_eq_series = global_daily.select_dtypes(include=["number"]).iloc[:, 0]
+                global_eq_series.plot(ax=ax, label="Global Uniform")
             # Plot BTC benchmark if available
             if benchmark_df is not None:
                 benchmark_df["btc_equity"].plot(ax=ax, label="BTC Buy & Hold")
