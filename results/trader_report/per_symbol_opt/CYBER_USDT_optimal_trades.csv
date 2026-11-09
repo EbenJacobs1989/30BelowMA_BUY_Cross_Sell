@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+CYBER/USDT,2026-01-31 16:00:00,0.548685,2026-02-03 00:00:00,0.669163,14,21.957,0.21957498382496357,True,0.704005,0.642734,SMMA,20,0.2,4h
+CYBER/USDT,2026-02-05 20:00:00,0.471589,2026-02-06 12:00:00,0.589262,4,24.953,0.24952620265008463,True,0.590132,0.576539,SMMA,20,0.2,4h

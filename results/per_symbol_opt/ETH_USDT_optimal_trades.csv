@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+ETH/USDT,2025-03-09,2022.935512,2025-05-08,2204.630762,60,8.982,0.08981761844472044,True,2911.677989,2127.282436,EMA,100,0.3,1d
+ETH/USDT,2026-02-04,2150.945325,2026-04-13,2366.498175,68,10.021,0.10021307724314193,True,3126.083654,2357.070155,EMA,100,0.3,1d

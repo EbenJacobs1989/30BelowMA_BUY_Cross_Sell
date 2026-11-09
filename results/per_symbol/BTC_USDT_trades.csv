@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct
+BTC/USDT,2026-02-05 00:00:00+00:00,62988.497325,2026-03-15 00:00:00+00:00,72724.22095,38,15.456,0.15456351617291111,True,87224.822385,72806.266925,EMA,50,0.2

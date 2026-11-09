@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+NEAR/USDT,2025-12-18 16:00:00,1.429785,2026-01-06 08:00:00,1.819723,112,27.272,0.2727245704773797,True,2.056615,1.807885,SMMA,150,0.3,4h
+NEAR/USDT,2026-02-05 12:00:00,1.061325,2026-03-02 12:00:00,1.305366,150,22.994,0.22994016912821236,True,1.567423,1.244295,SMMA,150,0.3,4h

@@ -1,0 +1,358 @@
+{
+  "updated_at": "2026-11-08T19:15:51.338842+00:00",
+  "quote": "USDT",
+  "symbols": [
+    "BTC/USDT",
+    "ETH/USDT",
+    "USD1/USDT",
+    "ZEC/USDT",
+    "SOL/USDT",
+    "XRP/USDT",
+    "NEAR/USDT",
+    "BNB/USDT",
+    "ONE/USDT",
+    "PEPE/USDT",
+    "XAUT/USDT",
+    "UNI/USDT",
+    "HYPE/USDT",
+    "U/USDT",
+    "DOGE/USDT",
+    "ENA/USDT",
+    "SUI/USDT",
+    "RLUSD/USDT",
+    "BMT/USDT",
+    "WLD/USDT",
+    "TRX/USDT",
+    "PUMP/USDT",
+    "HOT/USDT",
+    "RWUSD/USDT",
+    "SOXLB/USDT",
+    "SNDKB/USDT",
+    "INJ/USDT",
+    "LINK/USDT",
+    "LTC/USDT",
+    "BFUSD/USDT",
+    "AAVE/USDT",
+    "ARB/USDT",
+    "BCH/USDT",
+    "ADA/USDT",
+    "MET/USDT",
+    "RSR/USDT",
+    "ACT/USDT",
+    "HMSTR/USDT",
+    "TRUMP/USDT",
+    "QNT/USDT",
+    "CYBER/USDT",
+    "GRAM/USDT",
+    "AVAX/USDT",
+    "ERA/USDT",
+    "MITO/USDT",
+    "FET/USDT",
+    "TAO/USDT",
+    "CELO/USDT",
+    "XPL/USDT",
+    "XLM/USDT"
+  ],
+  "details": [
+    {
+      "symbol": "BTC/USDT",
+      "base": "BTC",
+      "quote": "USDT",
+      "quote_volume": 397909949.1616589
+    },
+    {
+      "symbol": "ETH/USDT",
+      "base": "ETH",
+      "quote": "USDT",
+      "quote_volume": 129295228.285665
+    },
+    {
+      "symbol": "USD1/USDT",
+      "base": "USD1",
+      "quote": "USDT",
+      "quote_volume": 100932175.64258
+    },
+    {
+      "symbol": "ZEC/USDT",
+      "base": "ZEC",
+      "quote": "USDT",
+      "quote_volume": 91447951.62472
+    },
+    {
+      "symbol": "SOL/USDT",
+      "base": "SOL",
+      "quote": "USDT",
+      "quote_volume": 58524846.99829
+    },
+    {
+      "symbol": "XRP/USDT",
+      "base": "XRP",
+      "quote": "USDT",
+      "quote_volume": 54153963.31386
+    },
+    {
+      "symbol": "NEAR/USDT",
+      "base": "NEAR",
+      "quote": "USDT",
+      "quote_volume": 48838609.5577
+    },
+    {
+      "symbol": "BNB/USDT",
+      "base": "BNB",
+      "quote": "USDT",
+      "quote_volume": 35513623.30838
+    },
+    {
+      "symbol": "ONE/USDT",
+      "base": "ONE",
+      "quote": "USDT",
+      "quote_volume": 31391792.4918964
+    },
+    {
+      "symbol": "PEPE/USDT",
+      "base": "PEPE",
+      "quote": "USDT",
+      "quote_volume": 29652209.40495747
+    },
+    {
+      "symbol": "XAUT/USDT",
+      "base": "XAUT",
+      "quote": "USDT",
+      "quote_volume": 22296907.407426
+    },
+    {
+      "symbol": "UNI/USDT",
+      "base": "UNI",
+      "quote": "USDT",
+      "quote_volume": 18810780.76548
+    },
+    {
+      "symbol": "HYPE/USDT",
+      "base": "HYPE",
+      "quote": "USDT",
+      "quote_volume": 18053877.61269
+    },
+    {
+      "symbol": "U/USDT",
+      "base": "U",
+      "quote": "USDT",
+      "quote_volume": 14993896.4693
+    },
+    {
+      "symbol": "DOGE/USDT",
+      "base": "DOGE",
+      "quote": "USDT",
+      "quote_volume": 14953363.32428
+    },
+    {
+      "symbol": "ENA/USDT",
+      "base": "ENA",
+      "quote": "USDT",
+      "quote_volume": 14187144.178555
+    },
+    {
+      "symbol": "SUI/USDT",
+      "base": "SUI",
+      "quote": "USDT",
+      "quote_volume": 13041264.46516
+    },
+    {
+      "symbol": "RLUSD/USDT",
+      "base": "RLUSD",
+      "quote": "USDT",
+      "quote_volume": 11994746.4737
+    },
+    {
+      "symbol": "BMT/USDT",
+      "base": "BMT",
+      "quote": "USDT",
+      "quote_volume": 11621337.667529
+    },
+    {
+      "symbol": "WLD/USDT",
+      "base": "WLD",
+      "quote": "USDT",
+      "quote_volume": 10150649.3815
+    },
+    {
+      "symbol": "TRX/USDT",
+      "base": "TRX",
+      "quote": "USDT",
+      "quote_volume": 9184229.34176
+    },
+    {
+      "symbol": "PUMP/USDT",
+      "base": "PUMP",
+      "quote": "USDT",
+      "quote_volume": 8661155.060169
+    },
+    {
+      "symbol": "HOT/USDT",
+      "base": "HOT",
+      "quote": "USDT",
+      "quote_volume": 7556365.585022
+    },
+    {
+      "symbol": "RWUSD/USDT",
+      "base": "RWUSD",
+      "quote": "USDT",
+      "quote_volume": 7241514.6363
+    },
+    {
+      "symbol": "SOXLB/USDT",
+      "base": "SOXLB",
+      "quote": "USDT",
+      "quote_volume": 7084193.25088
+    },
+    {
+      "symbol": "SNDKB/USDT",
+      "base": "SNDKB",
+      "quote": "USDT",
+      "quote_volume": 6707300.160976
+    },
+    {
+      "symbol": "INJ/USDT",
+      "base": "INJ",
+      "quote": "USDT",
+      "quote_volume": 6695309.92032
+    },
+    {
+      "symbol": "LINK/USDT",
+      "base": "LINK",
+      "quote": "USDT",
+      "quote_volume": 6658321.28871
+    },
+    {
+      "symbol": "LTC/USDT",
+      "base": "LTC",
+      "quote": "USDT",
+      "quote_volume": 6568476.69082
+    },
+    {
+      "symbol": "BFUSD/USDT",
+      "base": "BFUSD",
+      "quote": "USDT",
+      "quote_volume": 6448233.6854
+    },
+    {
+      "symbol": "AAVE/USDT",
+      "base": "AAVE",
+      "quote": "USDT",
+      "quote_volume": 6340993.85401
+    },
+    {
+      "symbol": "ARB/USDT",
+      "base": "ARB",
+      "quote": "USDT",
+      "quote_volume": 6310630.99914
+    },
+    {
+      "symbol": "BCH/USDT",
+      "base": "BCH",
+      "quote": "USDT",
+      "quote_volume": 5818797.6355
+    },
+    {
+      "symbol": "ADA/USDT",
+      "base": "ADA",
+      "quote": "USDT",
+      "quote_volume": 5320511.9553
+    },
+    {
+      "symbol": "MET/USDT",
+      "base": "MET",
+      "quote": "USDT",
+      "quote_volume": 5270310.02638
+    },
+    {
+      "symbol": "RSR/USDT",
+      "base": "RSR",
+      "quote": "USDT",
+      "quote_volume": 5083192.5844411
+    },
+    {
+      "symbol": "ACT/USDT",
+      "base": "ACT",
+      "quote": "USDT",
+      "quote_volume": 5006094.126398
+    },
+    {
+      "symbol": "HMSTR/USDT",
+      "base": "HMSTR",
+      "quote": "USDT",
+      "quote_volume": 4930279.7550361
+    },
+    {
+      "symbol": "TRUMP/USDT",
+      "base": "TRUMP",
+      "quote": "USDT",
+      "quote_volume": 4855552.259257
+    },
+    {
+      "symbol": "QNT/USDT",
+      "base": "QNT",
+      "quote": "USDT",
+      "quote_volume": 4795798.85331
+    },
+    {
+      "symbol": "CYBER/USDT",
+      "base": "CYBER",
+      "quote": "USDT",
+      "quote_volume": 4655580.30511
+    },
+    {
+      "symbol": "GRAM/USDT",
+      "base": "GRAM",
+      "quote": "USDT",
+      "quote_volume": 4518187.30667
+    },
+    {
+      "symbol": "AVAX/USDT",
+      "base": "AVAX",
+      "quote": "USDT",
+      "quote_volume": 4462393.24536
+    },
+    {
+      "symbol": "ERA/USDT",
+      "base": "ERA",
+      "quote": "USDT",
+      "quote_volume": 4405490.27588
+    },
+    {
+      "symbol": "MITO/USDT",
+      "base": "MITO",
+      "quote": "USDT",
+      "quote_volume": 3833687.454306
+    },
+    {
+      "symbol": "FET/USDT",
+      "base": "FET",
+      "quote": "USDT",
+      "quote_volume": 3796343.2039
+    },
+    {
+      "symbol": "TAO/USDT",
+      "base": "TAO",
+      "quote": "USDT",
+      "quote_volume": 3781309.63007
+    },
+    {
+      "symbol": "CELO/USDT",
+      "base": "CELO",
+      "quote": "USDT",
+      "quote_volume": 3699259.382892
+    },
+    {
+      "symbol": "XPL/USDT",
+      "base": "XPL",
+      "quote": "USDT",
+      "quote_volume": 3345734.776588
+    },
+    {
+      "symbol": "XLM/USDT",
+      "base": "XLM",
+      "quote": "USDT",
+      "quote_volume": 3168230.3429
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+XAUT/USDT,2026-06-10,4049.385412,2026-08-05,4254.495225,56,5.065,0.05065208460198647,True,4501.810178,4144.956024,SMMA,30,0.1,1d

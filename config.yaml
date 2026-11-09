@@ -1,0 +1,64 @@
+# ==========================================
+# 30BelowMA_BUY_Cross_Sell Configuration
+# ==========================================
+
+data:
+  exchange: "binance"
+  quote_currency: "USDT"
+  top_n: 50
+  timeframe: "1d"         # Default timeframe: "1d", "4h", "1h", "15m"
+  lookback_days: 730      # 2 years of history for daily
+  cache_dir: "data/raw"
+  universe_file: "data/top50_universe.json"
+  supported_timeframes:
+    - "1d"
+    - "4h"
+    - "1h"
+    - "15m"
+  timeframe_lookbacks:
+    "1d": 730
+    "4h": 365
+    "1h": 90
+    "15m": 30
+
+strategy:
+  # Default baseline parameters
+  ma_type: "EMA"          # Options: "EMA", "SMMA"
+  ma_period: 50           # Period of moving average
+  drop_pct: 0.20          # 0.20 = 20% below moving average triggers BUY
+
+backtest:
+  initial_capital: 100000.0   # Initial portfolio capital in USDT
+  max_position_size: 0.10     # Max allocation per coin (10% of portfolio)
+  max_positions: 10           # Max concurrent positions
+  commission_bps: 7.5         # 0.075% Binance fee per side
+  slippage_bps: 5.0           # 0.05% slippage buffer
+
+optimization:
+  timeframes:
+    - "1d"
+    - "4h"
+    - "1h"
+    - "15m"
+  ma_types:
+    - "EMA"
+    - "SMMA"
+  ma_periods:
+    - 20
+    - 30
+    - 50
+    - 100
+    - 150
+    - 200
+  drop_pcts:
+    - 0.10
+    - 0.15
+    - 0.20
+    - 0.25
+    - 0.30
+  target_metric: "sharpe_ratio"  # Metric to sort results: "sharpe_ratio", "total_return_pct", "profit_factor"
+
+results:
+  output_dir: "results"
+  per_symbol_dir: "results/per_symbol"
+  figures_dir: "results/figures"

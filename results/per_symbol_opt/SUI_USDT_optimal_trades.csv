@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+SUI/USDT,2025-11-21,1.392538,2026-01-02,1.60579,42,15.314,0.15313885397064425,True,2.04472,1.512833,EMA,30,0.3,1d
+SUI/USDT,2026-02-05,0.884004,2026-03-12,0.989661,35,11.952,0.11952185150824479,True,1.391109,0.98034,EMA,30,0.3,1d

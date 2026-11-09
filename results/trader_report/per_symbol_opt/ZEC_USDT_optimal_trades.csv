@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+ZEC/USDT,2026-02-05,205.25625,2026-02-14,323.1156,9,57.421,0.5742059011601351,True,302.847662,298.428971,EMA,200,0.3,1d
+ZEC/USDT,2026-03-07,197.496562,2026-04-07,320.379025,31,62.22,0.622200512983612,True,287.772663,273.693258,EMA,200,0.3,1d
