@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+ADA/USDT,2025-04-08,0.558998,2025-04-24,0.720998,16,28.98,0.28980387447805595,True,0.710849,0.703673,SMMA,150,0.2,1d
+ADA/USDT,2025-06-21,0.556795,2025-07-11,0.708513,20,27.248,0.27248465043583137,True,0.703087,0.68871,SMMA,150,0.2,1d

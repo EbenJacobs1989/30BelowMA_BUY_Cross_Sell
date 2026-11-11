@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+ONE/USDT,2026-10-13 09:15:00,0.001702,2026-10-14 09:45:00,0.001806,98,6.087,0.06087390761548068,True,0.001916,0.001785,EMA,200,0.1,15m
+ONE/USDT,2026-10-14 13:00:00,0.001591,2026-10-17 08:30:00,0.001543,270,-3.012,-0.030118110700202424,False,0.001771,0.001543,EMA,200,0.1,15m

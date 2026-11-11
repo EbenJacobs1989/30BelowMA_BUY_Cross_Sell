@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+SNDKB/USDT,2026-11-05 15:15:00,856.198912,2026-11-06 11:15:00,887.039812,80,3.602,0.03602071849162741,True,1012.207025,887.386227,EMA,100,0.15,15m

@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+QNT/USDT,2025-04-08,59.974875,2025-05-02,85.0935,24,41.882,0.4188191305109016,True,87.001468,82.584337,EMA,150,0.25,1d
+QNT/USDT,2026-02-05,56.871,2026-03-20,79.640325,43,40.037,0.4003679379648678,True,83.111452,76.032901,EMA,150,0.25,1d

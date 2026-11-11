@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+AAVE/USDT,2026-10-30 00:15:00,116.935988,2026-10-30 21:30:00,128.189562,85,9.624,0.09623705448247899,True,131.802669,128.162477,EMA,200,0.1,15m

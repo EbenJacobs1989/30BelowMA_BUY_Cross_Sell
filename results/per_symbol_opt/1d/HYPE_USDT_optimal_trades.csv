@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+HYPE/USDT,2026-10-24,76.785862,2026-10-29,88.948675,5,15.84,0.15839911285752656,True,86.642487,85.818319,SMMA,30,0.1,1d

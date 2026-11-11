@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+XPL/USDT,2026-11-01 04:30:00,0.070628,2026-11-01 09:45:00,0.075166,21,6.425,0.06424843909672015,True,0.081565,0.074955,EMA,20,0.1,15m

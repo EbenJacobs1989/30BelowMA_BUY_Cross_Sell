@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+HOT/USDT,2026-10-30 00:15:00,0.000309,2026-10-30 12:00:00,0.000342,47,10.403,0.1040325806334317,True,0.000345,0.000341,SMMA,200,0.1,15m
+HOT/USDT,2026-11-05 15:15:00,0.000393,2026-11-08 10:00:00,0.000397,267,0.766,0.007655824621259046,True,0.000445,0.000389,SMMA,200,0.1,15m

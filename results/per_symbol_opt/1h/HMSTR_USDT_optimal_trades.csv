@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+HMSTR/USDT,2026-10-18 19:00:00,0.000138,2026-10-21 15:00:00,0.000151,68,9.068,0.09068045826135167,True,0.000155,0.000151,EMA,200,0.1,1h

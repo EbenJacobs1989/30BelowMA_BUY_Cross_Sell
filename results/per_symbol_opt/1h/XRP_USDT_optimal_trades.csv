@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+XRP/USDT,2026-10-08 17:00:00,1.328358,2026-10-21 14:00:00,1.381671,309,4.013,0.040134030095605934,True,1.475289,1.364061,SMMA,200,0.1,1h

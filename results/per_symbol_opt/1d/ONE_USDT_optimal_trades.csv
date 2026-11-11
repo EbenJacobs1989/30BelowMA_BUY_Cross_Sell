@@ -1,0 +1,4 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+ONE/USDT,2025-02-02,0.015389,2025-02-22,0.016699,20,8.512,0.08511725340071813,True,0.02097,0.01623,EMA,20,0.25,1d
+ONE/USDT,2025-10-10,0.005947,2025-11-07,0.006082,28,2.269,0.0226925938536426,True,0.009464,0.006067,EMA,20,0.25,1d
+ONE/USDT,2026-08-12,0.000851,2026-09-16,0.001083,35,27.211,0.27210986267166043,True,0.001191,0.000763,EMA,20,0.25,1d

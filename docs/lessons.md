@@ -1,0 +1,57 @@
+# Engineering Lessons
+
+Confirmed engineering lessons. Entries are advisory. Governing guidance remains authoritative.
+
+## L0001: Preserve No-Trade Outputs
+
+- Status: Active
+- Applicability: Per-symbol CSV comparison charts and shared-capital portfolio dashboards.
+- Promotion: Not promoted
+- Supersedes: None
+- Superseded by: None
+
+### Evidence
+
+A two-timeframe runtime check of [the symbol CLI](../run_per_symbol_optimization.py)
+failed with `pandas.errors.EmptyDataError` when the comparison read a zero-trade CSV.
+The same check passed after the comparison skipped empty CSVs.
+The early no-trade return in [the portfolio simulator](../src/portfolio_simulator.py)
+omitted chart metrics and the equity timeline. A constant-price, 30-bar runtime check
+passed after this return was removed. It produced 30 cash-only equity records and zero trades.
+The timeframe dashboard check also rendered two zero-trade portfolios successfully.
+
+### Learning
+
+No completed trades is a valid simulation outcome. It must not remove the data structure
+that downstream report generation needs.
+
+### Recommended Action
+
+Include a no-trade case when checking changes to optimization reports.
+Preserve the equity timeline and complete metrics for a cash-only portfolio.
+
+## L0002: Do Not Require The Longest Lookback For Every Dataset
+
+- Status: Active
+- Applicability: The per-symbol CLI when a grid contains multiple MA periods.
+- Promotion: Not promoted
+- Supersedes: None
+- Superseded by: None
+
+### Evidence
+
+The first full run of [the symbol CLI](../run_per_symbol_optimization.py) generated
+194 timeframe charts from 199 cached datasets. Five datasets had 46 to 159 bars.
+The maximum-period filter excluded them before the grid search.
+A real-data check generated all five missing charts after the filter used the minimum
+configured period. The full rerun included these datasets.
+
+### Learning
+
+A dataset can support short MA periods without supporting the longest period in the grid.
+[Trade extraction](../src/strategy.py) already checks history length for each candidate period.
+
+### Recommended Action
+
+Check dataset eligibility against the shortest candidate period. Retain the per-candidate
+history checks and compare generated symbol/timeframe coverage with cached inputs.

@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+ETH/USDT,2026-02-01 20:00:00,2272.987688,2026-03-16 16:00:00,2328.00635,257,2.421,0.02420543798040266,True,3046.116518,2309.956985,SMMA,200,0.25,4h
+ETH/USDT,2026-06-05 12:00:00,1585.269112,2026-07-14 12:00:00,1872.875975,234,18.142,0.18142463019823726,True,2157.226161,1847.396125,SMMA,200,0.25,4h

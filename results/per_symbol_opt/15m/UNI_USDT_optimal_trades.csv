@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+UNI/USDT,2026-10-29 21:45:00,6.37596,2026-10-30 15:00:00,7.123085,69,11.718,0.11717843273797195,True,7.087312,6.986578,SMMA,200,0.1,15m

@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+SOXLB/USDT,2026-08-10,130.172512,2026-08-13,146.207012,3,12.318,0.12317884699352338,True,145.867966,145.444524,SMMA,30,0.1,1d
+SOXLB/USDT,2026-08-18,126.227587,2026-09-21,144.449212,34,14.436,0.14435532961445535,True,144.967214,126.236608,SMMA,30,0.1,1d

@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+PEPE/USDT,2026-10-29 22:15:00,4e-06,2026-10-30 03:45:00,5e-06,22,9.303,0.09303237323056661,True,5e-06,5e-06,EMA,100,0.1,15m

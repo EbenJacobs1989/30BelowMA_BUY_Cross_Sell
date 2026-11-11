@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+CELO/USDT,2026-10-30 00:15:00,0.069317,2026-10-31 13:30:00,0.075805,149,9.361,0.09360807296527188,True,0.07929,0.07577,SMMA,200,0.1,15m

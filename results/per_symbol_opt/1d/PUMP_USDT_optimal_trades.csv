@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+PUMP/USDT,2025-10-10,0.004025,2025-10-26,0.004787,16,18.931,0.1893115570710742,True,0.006058,0.00441,EMA,20,0.3,1d
+PUMP/USDT,2025-12-18,0.001862,2026-01-01,0.002107,14,13.158,0.1315761212462916,True,0.002698,0.002086,EMA,20,0.3,1d

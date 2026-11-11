@@ -7,6 +7,7 @@ generates the master portfolio dashboard, and compiles performance statistics.
 
 import os
 import argparse
+import itertools
 import yaml
 import logging
 import pandas as pd
@@ -38,6 +39,94 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 logger = logging.getLogger(__name__)
 
 
+def run_timeframe_portfolios(config, args, simulation_options):
+    output_dir = config["results"].get("output_dir", "results")
+    parameters_path = os.path.join(output_dir, "per_symbol_timeframe_best_parameters.csv")
+    parameters = pd.read_csv(parameters_path)
+    timeframes = args.timeframes or parameters["timeframe"].drop_duplicates().tolist()
+    all_data = load_all_timeframes_data(
+        cache_dir=config["data"].get("cache_dir", "data/raw"), timeframes=timeframes
+    )
+    optimization = config["optimization"]
+    summaries = []
+
+    for timeframe in timeframes:
+        data = all_data.get(timeframe)
+        if not data:
+            raise ValueError(f"No cached data for timeframe {timeframe}")
+        selected = parameters[parameters["timeframe"] == timeframe]
+        symbol_configs = selected.set_index("symbol").to_dict("index")
+        missing = set(data) - set(symbol_configs)
+        if missing:
+            raise ValueError(f"Missing optimized parameters for {timeframe}: {sorted(missing)}")
+
+        logger.info(f"Simulating {timeframe} portfolio across all {len(data)} symbols...")
+        optimized = run_multi_asset_portfolio(
+            data_dict=data, symbol_configs=symbol_configs, **simulation_options
+        )
+        optimized["timeframe"] = timeframe
+        optimized["max_positions"] = simulation_options["max_positions"]
+
+        uniform_best = None
+        uniform_grid = []
+        combinations = list(itertools.product(
+            optimization["ma_types"], optimization["ma_periods"], optimization["drop_pcts"]
+        ))
+        for index, (ma_type, ma_period, drop_pct) in enumerate(combinations, start=1):
+            uniform_config = {
+                "timeframe": timeframe, "ma_type": ma_type,
+                "ma_period": ma_period, "drop_pct": drop_pct
+            }
+            result = run_multi_asset_portfolio(
+                data_dict=data,
+                symbol_configs={symbol: uniform_config for symbol in data},
+                **simulation_options
+            )
+            uniform_grid.append({
+                **uniform_config,
+                "total_return_pct": result["total_return_pct"],
+                "max_drawdown_pct": result["max_drawdown_pct"],
+                "portfolio_trades_count": result["portfolio_trades_count"]
+            })
+            if uniform_best is None or result["total_return_pct"] > uniform_best["total_return_pct"]:
+                uniform_best = result
+                uniform_best["configuration"] = uniform_config
+            if index % 10 == 0:
+                logger.info(f"{timeframe}: evaluated {index}/{len(combinations)} uniform configurations")
+
+        benchmark = None
+        if "BTC/USDT" in data:
+            benchmark = calculate_btc_benchmark(
+                data["BTC/USDT"], initial_capital=simulation_options["initial_capital"]
+            )
+        chart_path = os.path.join(
+            output_dir, "figures", "per_symbol", timeframe, "portfolio_equity_optimized.png"
+        )
+        plot_optimized_portfolio_dashboard(optimized, uniform_best, benchmark, chart_path)
+
+        detail_dir = os.path.join(output_dir, "per_symbol_opt", timeframe)
+        os.makedirs(detail_dir, exist_ok=True)
+        optimized["daily_df"].to_csv(os.path.join(detail_dir, "portfolio_daily_equity.csv"), index=False)
+        uniform_best["daily_df"].to_csv(os.path.join(detail_dir, "portfolio_uniform_daily_equity.csv"), index=False)
+        pd.DataFrame(optimized["completed_trades"]).to_csv(os.path.join(detail_dir, "portfolio_trades.csv"), index=False)
+        pd.DataFrame(uniform_grid).to_csv(os.path.join(detail_dir, "portfolio_uniform_grid.csv"), index=False)
+        summaries.append({
+            "timeframe": timeframe, "symbols": len(data),
+            "initial_capital": optimized["initial_capital"],
+            "final_equity": optimized["final_equity"],
+            "total_return_pct": optimized["total_return_pct"],
+            "max_drawdown_pct": optimized["max_drawdown_pct"],
+            "portfolio_trades_count": optimized["portfolio_trades_count"],
+            "uniform_return_pct": uniform_best["total_return_pct"],
+            "chart_path": chart_path
+        })
+        logger.info(f"Saved {timeframe} portfolio dashboard to '{chart_path}'")
+
+    summary = pd.DataFrame(summaries)
+    summary.to_csv(os.path.join(output_dir, "portfolio_timeframe_summary.csv"), index=False)
+    print(summary.to_string(index=False))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Run Portfolio Simulation with Multi-Timeframe Best Optimization Results.")
     parser.add_argument("--config", type=str, default="config.yaml", help="Path to config.yaml")
@@ -45,6 +134,8 @@ def main():
     parser.add_argument("--global-grid-csv", type=str, default="results/optimization_grid.csv", help="Global optimization grid CSV")
     parser.add_argument("--max-position-size", type=float, default=None, help="Max position size fraction (default: 0.10)")
     parser.add_argument("--initial-capital", type=float, default=None, help="Initial capital in USDT (default: 100,000)")
+    parser.add_argument("--by-timeframe", action="store_true", help="Generate one full-universe portfolio dashboard per timeframe")
+    parser.add_argument("--timeframes", nargs="+", default=None, help="Timeframes for --by-timeframe (default: all optimized timeframes)")
     args = parser.parse_args()
 
     with open(args.config, "r") as f:
@@ -62,6 +153,16 @@ def main():
 
     os.makedirs(figures_dir, exist_ok=True)
     os.makedirs(output_dir, exist_ok=True)
+
+    if args.by_timeframe:
+        run_timeframe_portfolios(config, args, {
+            "initial_capital": initial_capital,
+            "max_position_size": max_position_size,
+            "max_positions": max_positions,
+            "commission_bps": commission_bps,
+            "slippage_bps": slippage_bps
+        })
+        return
 
     # 1. Load Per-Symbol Optimization Configs
     if not os.path.exists(args.per_symbol_csv):

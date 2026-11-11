@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+GRAM/USDT,2026-10-23 22:00:00,1.211512,2026-11-01 10:00:00,1.226465,204,1.234,0.012342010503399614,True,1.348343,1.225836,EMA,200,0.1,1h

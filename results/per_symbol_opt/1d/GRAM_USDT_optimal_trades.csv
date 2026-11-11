@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+GRAM/USDT,2026-08-29,1.355692,2026-09-22,1.471159,24,8.517,0.08517141608439975,True,1.509941,1.458655,SMMA,50,0.1,1d

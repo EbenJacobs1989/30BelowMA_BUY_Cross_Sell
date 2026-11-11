@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+BCH/USDT,2025-04-08,269.5365,2025-05-08,421.27275,30,56.295,0.5629525129249658,True,394.723265,386.7225,SMMA,150,0.1,1d
+BCH/USDT,2026-02-05,454.467375,2026-02-07,524.443625,2,15.397,0.15397419891801928,True,524.958657,524.947953,SMMA,150,0.1,1d

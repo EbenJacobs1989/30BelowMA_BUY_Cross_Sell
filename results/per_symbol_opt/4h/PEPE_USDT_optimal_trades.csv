@@ -1,0 +1,4 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+PEPE/USDT,2025-11-21 08:00:00,4e-06,2025-12-03 00:00:00,5e-06,70,12.068,0.12068147261443751,True,5e-06,5e-06,SMMA,50,0.2,4h
+PEPE/USDT,2026-02-05 12:00:00,4e-06,2026-02-14 12:00:00,4e-06,54,12.656,0.1265601286801202,True,5e-06,4e-06,SMMA,50,0.2,4h
+PEPE/USDT,2026-06-05 12:00:00,3e-06,2026-06-15 08:00:00,3e-06,59,10.464,0.10464234521662763,True,3e-06,3e-06,SMMA,50,0.2,4h

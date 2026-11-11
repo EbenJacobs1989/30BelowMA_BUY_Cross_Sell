@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+AVAX/USDT,2026-10-08 17:00:00,9.8523,2026-10-11 15:00:00,10.815464,70,9.776,0.0977602945505112,True,10.981152,10.678514,EMA,200,0.1,1h

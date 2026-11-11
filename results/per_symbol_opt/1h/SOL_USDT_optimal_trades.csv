@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+SOL/USDT,2026-10-08 17:00:00,106.502962,2026-10-20 14:00:00,107.635288,285,1.063,0.01063186387890392,True,118.239373,105.970257,EMA,200,0.1,1h

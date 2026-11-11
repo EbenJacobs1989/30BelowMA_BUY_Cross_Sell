@@ -1,0 +1,5 @@
+timeframe,symbols,initial_capital,final_equity,total_return_pct,max_drawdown_pct,portfolio_trades_count,uniform_return_pct,chart_path
+1d,49,100000.0,414708.04,314.71,17.39,99,150.5,results\figures\per_symbol\1d\portfolio_equity_optimized.png
+4h,50,100000.0,284387.78,184.39,9.33,85,74.24,results\figures\per_symbol\4h\portfolio_equity_optimized.png
+1h,50,100000.0,169150.92,69.15,2.89,56,63.62,results\figures\per_symbol\1h\portfolio_equity_optimized.png
+15m,50,100000.0,129061.76,29.06,1.22,42,10.11,results\figures\per_symbol\15m\portfolio_equity_optimized.png

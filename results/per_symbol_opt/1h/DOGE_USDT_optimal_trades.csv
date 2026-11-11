@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+DOGE/USDT,2026-10-08 17:00:00,0.081632,2026-10-11 15:00:00,0.087141,70,6.749,0.06748616847608466,True,0.090883,0.086875,EMA,100,0.1,1h

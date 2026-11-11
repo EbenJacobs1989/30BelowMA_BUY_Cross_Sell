@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+CELO/USDT,2025-12-18 16:00:00,0.117747,2026-01-13 16:00:00,0.133433,156,13.322,0.13321783145218144,True,0.169485,0.133104,EMA,200,0.3,4h
+CELO/USDT,2026-02-05 16:00:00,0.078698,2026-03-16 00:00:00,0.081098,230,3.05,0.030499407547181705,True,0.11488,0.080658,EMA,200,0.3,4h

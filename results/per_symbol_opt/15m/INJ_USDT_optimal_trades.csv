@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+INJ/USDT,2026-10-30 00:15:00,7.026772,2026-10-31 15:45:00,7.479639,158,6.445,0.0644486853672864,True,7.864641,7.476354,SMMA,200,0.1,15m

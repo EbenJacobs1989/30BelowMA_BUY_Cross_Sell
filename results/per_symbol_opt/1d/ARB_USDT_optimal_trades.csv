@@ -1,0 +1,4 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+ARB/USDT,2025-04-08,0.264831,2025-07-20,0.482596,103,82.228,0.8222816941960548,True,0.589511,0.473656,SMMA,150,0.2,1d
+ARB/USDT,2025-08-02,0.369261,2025-08-09,0.472908,7,28.069,0.28068798221312297,True,0.470041,0.467411,SMMA,150,0.2,1d
+ARB/USDT,2025-10-10,0.29657,2026-09-05,0.176978,330,-40.325,-0.40324931445416395,False,0.471555,0.153826,SMMA,150,0.2,1d

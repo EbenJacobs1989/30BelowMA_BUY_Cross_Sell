@@ -1,0 +1,4 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+MITO/USDT,2025-09-29,0.139574,2025-11-05,0.114187,37,-18.189,-0.18189001552936862,False,0.201804,0.109227,EMA,20,0.3,1d
+MITO/USDT,2026-06-04,0.025412,2026-06-17,0.028844,13,13.506,0.13506265316502516,True,0.036663,0.025585,EMA,20,0.3,1d
+MITO/USDT,2026-09-09,0.013747,2026-09-20,0.016409,11,19.366,0.19366178293156872,True,0.019928,0.016362,EMA,20,0.3,1d

@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+XLM/USDT,2026-10-08 15:00:00,0.189436,2026-10-11 15:00:00,0.204644,72,8.028,0.08027690017499264,True,0.210567,0.201446,EMA,150,0.1,1h

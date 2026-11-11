@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+TRUMP/USDT,2026-10-30 00:15:00,1.500874,2026-11-01 13:45:00,1.61398,246,7.536,0.07536026930979384,True,1.686594,1.611211,SMMA,200,0.1,15m

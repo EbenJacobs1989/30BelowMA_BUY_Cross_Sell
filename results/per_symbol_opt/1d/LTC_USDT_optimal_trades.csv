@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+LTC/USDT,2025-04-06,70.708275,2025-04-26,86.951175,20,22.972,0.22971710171122128,True,96.323487,86.658987,EMA,50,0.25,1d
+LTC/USDT,2026-02-05,50.853488,2026-03-16,58.626625,39,15.285,0.152853577643028,True,72.108551,58.310127,EMA,50,0.25,1d

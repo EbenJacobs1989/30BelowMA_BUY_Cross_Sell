@@ -45,17 +45,6 @@ def run_multi_asset_portfolio(
             )
             all_trades.extend(trades)
 
-    if not all_trades:
-        return {
-            "initial_capital": initial_capital,
-            "final_equity": initial_capital,
-            "total_return_pct": 0.0,
-            "max_drawdown_pct": 0.0,
-            "daily_df": pd.DataFrame(),
-            "completed_trades": [],
-            "metrics": {}
-        }
-
     # 2. Build daily close price matrix for MTM valuation
     all_dates = set()
     close_lookup = {}
@@ -210,16 +199,20 @@ def plot_optimized_portfolio_dashboard(
     # -------------------------------------------------------------
     ret_opt = per_symbol_res['total_return_pct']
     ret_glb = global_res['total_return_pct']
+    uniform_config = global_res.get("configuration", {"ma_type": "EMA", "ma_period": 20, "drop_pct": 0.30})
+    uniform_label = f"{uniform_config['ma_type']}-{uniform_config['ma_period']}, {uniform_config['drop_pct']:.0%} Dip"
+    timeframe = per_symbol_res.get("timeframe")
+    max_positions = per_symbol_res.get("max_positions", 10)
 
     line_opt, = ax1.plot(
         df_opt["date"], df_opt["portfolio_equity"],
-        label=f"Per-Symbol Optimized Portfolio (+{ret_opt:.1f}%)",
+        label=f"Per-Symbol Optimized Portfolio ({ret_opt:+.1f}%)",
         color="#00C853", linewidth=2.8, zorder=5
     )
 
     line_glb, = ax1.plot(
         df_glb["date"], df_glb["portfolio_equity"],
-        label=f"Global Best Portfolio (EMA-20, 30% Dip: +{ret_glb:.1f}%)",
+        label=f"Global Best Portfolio ({uniform_label}: {ret_glb:+.1f}%)",
         color="#2979FF", linewidth=2.0, linestyle="--", zorder=4
     )
 
@@ -227,26 +220,32 @@ def plot_optimized_portfolio_dashboard(
         btc_ret = ((benchmark_df["btc_equity"].iloc[-1] - per_symbol_res["initial_capital"]) / per_symbol_res["initial_capital"]) * 100.0
         ax1.plot(
             benchmark_df["date"], benchmark_df["btc_equity"],
-            label=f"BTC Buy & Hold Benchmark (+{btc_ret:.1f}%)",
+            label=f"BTC Buy & Hold Benchmark ({btc_ret:+.1f}%)",
             color="#FF9800", linewidth=1.6, linestyle=":", alpha=0.85, zorder=3
         )
 
-    ax1.axhline(per_symbol_res["initial_capital"], color="#757575", linestyle=":", alpha=0.7, label="Initial Capital ($100k)")
+    ax1.axhline(per_symbol_res["initial_capital"], color="#757575", linestyle=":", alpha=0.7, label=f"Initial Capital (${per_symbol_res['initial_capital']:,.0f})")
 
     # Annotation box for final equity
     final_eq_opt = per_symbol_res["final_equity"]
     ax1.annotate(
-        f"Final: ${final_eq_opt:,.0f}\nRet: +{ret_opt:.1f}%\nWin: {per_symbol_res['win_rate_pct']}%\nTrades: {per_symbol_res['portfolio_trades_count']}",
+        f"Final: ${final_eq_opt:,.0f}\nRet: {ret_opt:+.1f}%\nWin: {per_symbol_res['win_rate_pct']}%\nTrades: {per_symbol_res['portfolio_trades_count']}",
         xy=(df_opt["date"].iloc[-1], final_eq_opt),
-        xytext=(-120, -10),
-        textcoords="offset points",
+        xytext=(0.98, 0.72),
+        textcoords="axes fraction",
+        ha="right",
+        va="top",
+        zorder=10,
         bbox=dict(boxstyle="round,pad=0.5", facecolor="#E8F5E9", edgecolor="#2E7D32", alpha=0.9),
         fontsize=10,
         fontweight="bold",
         arrowprops=dict(arrowstyle="->", color="#2E7D32", lw=1.5)
     )
 
-    ax1.set_title("AiPC Trading Laboratory — Portfolio Performance (Best Optimization Results)", fontsize=14, fontweight="bold", pad=12)
+    title = "AiPC Trading Laboratory — Portfolio Performance (Best Optimization Results)"
+    if timeframe:
+        title = f"AiPC Trading Laboratory — Portfolio Performance [{timeframe}]"
+    ax1.set_title(title, fontsize=14, fontweight="bold", pad=12)
     ax1.set_ylabel("Portfolio Value (USDT)", fontsize=11, fontweight="bold")
     ax1.yaxis.set_major_formatter("${x:,.0f}")
     ax1.grid(True, linestyle="--", alpha=0.4)
@@ -292,15 +291,17 @@ def plot_optimized_portfolio_dashboard(
     ax3.legend(loc="upper left", framealpha=0.9, fontsize=9)
 
     # Twin axis: Active positions count
-    ax3_twin.plot(df_opt["date"], df_opt["open_positions"], color="#6A1B9A", linewidth=1.6, label="Open Position Slots (Max: 10)")
-    ax3_twin.axhline(10, color="#6A1B9A", linestyle=":", alpha=0.5)
+    ax3_twin.plot(df_opt["date"], df_opt["open_positions"], color="#6A1B9A", linewidth=1.6, label=f"Open Position Slots (Max: {max_positions})")
+    ax3_twin.axhline(max_positions, color="#6A1B9A", linestyle=":", alpha=0.5)
     ax3_twin.set_ylabel("Active Positions (Count)", color="#6A1B9A", fontsize=11, fontweight="bold")
     ax3_twin.tick_params(axis="y", labelcolor="#6A1B9A")
-    ax3_twin.set_ylim(0, 12)
+    ax3_twin.set_ylim(0, max_positions + 2)
     ax3_twin.legend(loc="upper right", framealpha=0.9, fontsize=9)
 
     ax3.set_xlabel("Date", fontsize=11, fontweight="bold")
-    ax3.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+    date_locator = mdates.AutoDateLocator(minticks=4, maxticks=8)
+    ax3.xaxis.set_major_locator(date_locator)
+    ax3.xaxis.set_major_formatter(mdates.ConciseDateFormatter(date_locator))
 
     fig.savefig(save_path, dpi=220)
     plt.close(fig)

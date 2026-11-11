@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+CYBER/USDT,2026-10-15 02:15:00,0.30438,2026-10-15 15:00:00,0.328589,51,7.953,0.07953462776792186,True,0.337828,0.326295,EMA,150,0.1,15m
+CYBER/USDT,2026-10-30 00:15:00,0.244305,2026-10-30 17:15:00,0.276654,68,13.241,0.13241133009967065,True,0.292321,0.275482,EMA,150,0.1,15m

@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+QNT/USDT,2025-12-18 16:00:00,71.118788,2026-01-03 00:00:00,81.807612,92,15.03,0.15029537729393952,True,84.333967,79.471077,SMMA,150,0.15,4h
+QNT/USDT,2026-02-05 00:00:00,64.08,2026-02-14 08:00:00,74.336963,56,16.006,0.16006495786516878,True,75.885521,73.148349,SMMA,150,0.15,4h

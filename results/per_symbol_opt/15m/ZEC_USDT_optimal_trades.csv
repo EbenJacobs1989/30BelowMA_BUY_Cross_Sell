@@ -1,0 +1,2 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+ZEC/USDT,2026-10-15 06:00:00,1084.83435,2026-10-15 16:45:00,1191.299012,43,9.814,0.09813909607489825,True,1206.238855,1188.428308,SMMA,200,0.1,15m

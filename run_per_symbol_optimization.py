@@ -103,6 +103,7 @@ def main():
     logger.info(f"Scan Space: {len(all_tf_data)} timeframes x {len(ma_types)} MA types x {len(ma_periods)} periods x {len(drop_pcts)} drop levels = {len(all_tf_data)*len(ma_types)*len(ma_periods)*len(drop_pcts)} combinations per coin.")
 
     best_results = []
+    timeframe_results = []
     commission_bps = config["backtest"].get("commission_bps", 7.5)
     slippage_bps = config["backtest"].get("slippage_bps", 5.0)
 
@@ -113,7 +114,7 @@ def main():
         for tf, sym_map in all_tf_data.items():
             if symbol in sym_map:
                 df_curr = sym_map[symbol]
-                if len(df_curr) >= max(ma_periods) + 10:
+                if len(df_curr) >= min(ma_periods) + 10:
                     dfs_for_sym[tf] = df_curr
 
         if not dfs_for_sym:
@@ -136,6 +137,47 @@ def main():
         # Save symbol grid results
         sym_grid_path = os.path.join(opt_per_symbol_dir, f"{clean_sym}_grid.csv")
         grid_df.to_csv(sym_grid_path, index=False)
+
+        for timeframe, timeframe_grid in grid_df.groupby("timeframe", sort=False):
+            candidates = timeframe_grid[timeframe_grid["total_trades"] > 0]
+            if candidates.empty:
+                timeframe_best = timeframe_grid.iloc[0].to_dict()
+            else:
+                secondary_metric = "sharpe_ratio" if ranking_metric == "total_return_pct" else "total_return_pct"
+                timeframe_best = candidates.sort_values(
+                    by=[ranking_metric, secondary_metric], ascending=False
+                ).iloc[0].to_dict()
+
+            timeframe_results.append(timeframe_best)
+            timeframe_opt_dir = os.path.join(opt_per_symbol_dir, timeframe)
+            os.makedirs(timeframe_opt_dir, exist_ok=True)
+            timeframe_grid.to_csv(
+                os.path.join(timeframe_opt_dir, f"{clean_sym}_grid.csv"), index=False
+            )
+            timeframe_trades = extract_symbol_trades(
+                df=dfs_for_sym[timeframe],
+                symbol=symbol,
+                ma_type=timeframe_best["ma_type"],
+                ma_period=int(timeframe_best["ma_period"]),
+                drop_pct=float(timeframe_best["drop_pct"]),
+                timeframe=timeframe,
+                commission_bps=commission_bps,
+                slippage_bps=slippage_bps
+            )
+            pd.DataFrame(timeframe_trades).to_csv(
+                os.path.join(timeframe_opt_dir, f"{clean_sym}_optimal_trades.csv"), index=False
+            )
+            plot_single_symbol_pnl(
+                df=dfs_for_sym[timeframe],
+                trades=timeframe_trades,
+                symbol=symbol,
+                ma_type=timeframe_best["ma_type"],
+                ma_period=int(timeframe_best["ma_period"]),
+                drop_pct=float(timeframe_best["drop_pct"]),
+                metrics=timeframe_best,
+                save_path=os.path.join(figures_per_symbol_dir, timeframe, f"{clean_sym}_pnl.png"),
+                timeframe=timeframe
+            )
 
         best_tf = best_row.get("timeframe", "1d")
         best_df = dfs_for_sym[best_tf]
@@ -183,6 +225,14 @@ def main():
     master_df.sort_values(by=sort_col, ascending=False, inplace=True)
     master_df.reset_index(drop=True, inplace=True)
 
+    timeframe_df = pd.DataFrame(timeframe_results)
+    timeframe_df.sort_values(
+        by=["timeframe", ranking_metric], ascending=[True, False], inplace=True
+    )
+    timeframe_df.to_csv(
+        os.path.join(output_dir, "per_symbol_timeframe_best_parameters.csv"), index=False
+    )
+
     # Save to CSV and Markdown
     master_csv_path = os.path.join(output_dir, "per_symbol_best_parameters.csv")
     master_df.to_csv(master_csv_path, index=False)
@@ -202,7 +252,10 @@ def main():
         clean_s = sym.replace("/", "_").replace(":", "_")
         trades_file = os.path.join(opt_per_symbol_dir, f"{clean_s}_optimal_trades.csv")
         if os.path.exists(trades_file):
-            t_df = pd.read_csv(trades_file)
+            try:
+                t_df = pd.read_csv(trades_file)
+            except pd.errors.EmptyDataError:
+                continue
             if not t_df.empty:
                 t_df["exit_date"] = pd.to_datetime(t_df["exit_date"])
                 t_df.sort_values("exit_date", inplace=True)
@@ -240,6 +293,7 @@ def main():
     print(tabulate(display_df, headers="keys", tablefmt="fancy_grid", showindex=True))
     print("=" * 120 + "\n")
     print(f"✅ Generated {len(master_df)} individual PnL charts in: {figures_per_symbol_dir}")
+    print(f"Generated {len(timeframe_df)} timeframe-specific PnL charts in subfolders of: {figures_per_symbol_dir}")
     print(f"✅ Saved Master CSV table in: {master_csv_path}")
     print(f"✅ Saved Markdown table in: {master_md_path}\n")
 

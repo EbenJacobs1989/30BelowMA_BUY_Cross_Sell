@@ -1,0 +1,3 @@
+symbol,entry_date,entry_price,exit_date,exit_price,bars_held,return_pct,net_pnl_fraction,is_winner,entry_ma,exit_ma,ma_type,ma_period,drop_pct,timeframe
+DOGE/USDT,2025-05-30,0.193812,2025-07-18,0.235505,49,21.512,0.21512236377050276,True,0.238119,0.22552,SMMA,200,0.15,1d
+DOGE/USDT,2025-08-02,0.191219,2025-08-08,0.230102,6,20.334,0.2033445600058258,True,0.226126,0.225684,SMMA,200,0.15,1d
