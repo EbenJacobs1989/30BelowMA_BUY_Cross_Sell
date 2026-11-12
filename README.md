@@ -23,6 +23,8 @@ It does not establish that the selected settings will work on unseen data.
 There is no walk-forward evaluation, live execution, or automatic risk-management service.
 For a staged, risk-first translation of this research into a live system, see the
 [real-time trading playbook](docs/REAL_TIME_TRADING_PLAYBOOK.md).
+The separate [Trader backbone](Trader/README.md) provides a local dashboard and paper-only
+market-data-to-signal workflow. It does not submit Binance orders.
 
 ## Strategy And Execution Rules
 

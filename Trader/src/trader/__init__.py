@@ -1,0 +1,1 @@
+"""Paper-only real-time trading research backbone."""

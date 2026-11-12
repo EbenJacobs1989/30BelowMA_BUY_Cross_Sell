@@ -55,3 +55,29 @@ A dataset can support short MA periods without supporting the longest period in 
 
 Check dataset eligibility against the shortest candidate period. Retain the per-candidate
 history checks and compare generated symbol/timeframe coverage with cached inputs.
+
+## L0003: Close SQLite Connections Explicitly
+
+- Status: Active
+- Applicability: SQLite-backed persistence and tests that remove temporary database files on Windows.
+- Promotion: Not promoted
+- Supersedes: None
+- Superseded by: None
+
+### Evidence
+
+The first run of [the Trader unit tests](../Trader/tests/test_components.py) passed the
+paper-flow assertions but failed during temporary-directory cleanup with `PermissionError`.
+The SQLite connection remained open because its context manager commits or rolls back but does
+not close the connection. [The storage layer](../Trader/src/trader/storage.py) now closes each
+connection after its transaction. The same test command passed all six tests after this change.
+
+### Learning
+
+Close SQLite connections explicitly after each transaction. This is important on Windows, where
+an open connection can prevent a test or process from removing the database file.
+
+### Recommended Action
+
+Use a closing context around SQLite transactions and verify that tests can clean up temporary
+database files on Windows.

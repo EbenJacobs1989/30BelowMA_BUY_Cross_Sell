@@ -1,0 +1,6 @@
+{
+"python.analysis.extraPaths": [
+    "${workspaceFolder}/Trader/src"
+],
+"python.terminal.useEnvFile": true
+}

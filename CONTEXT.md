@@ -41,6 +41,13 @@ The dashboard requires optimized parameters for every cached symbol in its timef
 [The portfolio simulator](src/portfolio_simulator.py) applies shared-capital accounting
 and renders equity, drawdown, allocation, and position-count panels.
 
+The separate [Trader application](Trader/README.md) polls public Binance Spot market data,
+generates closed-candle signals, applies paper risk checks, and records simulated fills in
+SQLite. It refreshes a CoinGecko top-50 market-cap ranking, maps assets to active Binance Spot
+pairs in the configured quote currency, and keeps any open-position pair monitored after it leaves
+the ranking. Its local dashboard displays market data, ranking coverage, and paper account state.
+It has no live order execution path. Local API values belong in the ignored `Trader/.env` file.
+
 ## Operating Constraints
 
 Optimization and dashboard generation use local cached data. Downloads are a separate step.
@@ -53,6 +60,10 @@ intraday data. It processes existing exits before new entries and values positio
 It does not preserve intraday execution order. It sorts same-day candidate entries by
 their realized trade return. This uses future outcome information when capital is limited.
 The reported performance is not an unbiased estimate of live trading returns.
+
+The Trader application binds its dashboard to localhost and uses public market-data calls only.
+It is a development backbone. Paper fills are estimates and do not establish executable prices
+or trading performance. Do not use it to submit funded orders.
 
 ## References
 
