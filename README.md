@@ -21,6 +21,8 @@ The name does not impose a 30% drop rule. Entry thresholds are configurable.
 
 It does not establish that the selected settings will work on unseen data.
 There is no walk-forward evaluation, live execution, or automatic risk-management service.
+For a staged, risk-first translation of this research into a live system, see the
+[real-time trading playbook](docs/REAL_TIME_TRADING_PLAYBOOK.md).
 
 ## Strategy And Execution Rules
 
