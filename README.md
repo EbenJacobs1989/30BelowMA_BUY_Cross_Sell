@@ -78,10 +78,13 @@ python -m pip install -r requirements.txt
 If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` in place of
 `python` in subsequent commands. You do not need to change the execution policy.
 
-The dependencies include CCXT, pandas, NumPy, Matplotlib, PyArrow, and PyYAML.
+The dependencies include CCXT, yfinance, pandas, NumPy, Matplotlib, PyArrow, and PyYAML.
 Public market-data downloads require internet access and access to Binance from
 your location. The downloader does not require an API key. Optimization and chart
 generation use the local cache and do not refresh it automatically.
+The downloader uses `truststore` to include operating-system trusted certificates
+and keeps HTTPS certificate verification enabled. If your network returns an
+`Access Denied` page, ask your network administrator to approve Binance API access.
 
 Run all commands below from the repository root. Relative paths in configuration
 resolve from the working directory, not from the configuration file's directory.
@@ -104,14 +107,66 @@ The current configuration requests:
 | Timeframe | Candle duration | Requested history |
 | --- | --- | --- |
 | `1d` | 1 day | 730 days |
-| `4h` | 4 hours | 365 days |
-| `1h` | 1 hour | 90 days |
-| `15m` | 15 minutes | 30 days |
+| `4h` | 4 hours | 730 days |
+| `1h` | 1 hour | 730 days |
+| `15m` | 15 minutes | 730 days |
 
-Downloads save Parquet files under `data/raw/<timeframe>/`, with names such as
-`BTC_USDT.parquet`. The universe snapshot is saved under `data/top50_universe.json`.
+Downloads save CSV and Parquet files under `data/raw/<timeframe>/`, with names such as
+`BTC_USDT.csv` and `BTC_USDT.parquet`. Each run fetches the full requested history
+and merges it with the existing cache by candle timestamp. New values replace
+overlapping candles. Older cached candles remain. Optimizers still read Parquet files.
+The universe snapshot is saved under `data/top50_universe.json`.
 The downloader writes datasets with at least 30 candles. Failed downloads, newer
 listings, and unavailable history can reduce the symbol count or date coverage.
+
+#### Yahoo Finance Backup
+
+The default `--provider auto` tries Binance first. If Binance symbol discovery fails,
+the downloader uses the saved universe JSON, or symbol names from existing Binance
+CSV or Parquet caches. It does not obtain a new top-50 volume ranking from Yahoo.
+If Binance candle fetching fails or returns insufficient data, the downloader tries
+Yahoo for that symbol. A Binance network error switches the remaining symbols in
+that timeframe to Yahoo. Missing Yahoo tickers are skipped with a warning.
+
+To use Yahoo directly or disable fallback:
+
+```bash
+python run_download.py --all-timeframes --provider yfinance
+python run_download.py --all-timeframes --provider binance
+```
+
+Yahoo fallback maps pairs such as `BTC/USDT` to `BTC-USD`. It supports input pairs
+quoted in USD or USDT. Not every Binance asset has a matching Yahoo ticker.
+Yahoo prices and volume are not Binance Spot data. No USD-to-USDT conversion occurs.
+The fallback saves `BTC_USD.csv` and `BTC_USD.parquet` under
+`data/raw/yfinance/<timeframe>/`. Each row records the provider, Yahoo ticker,
+and USD quote currency. Yahoo updates merge only with this separate cache.
+Existing Binance files remain unchanged when fallback runs.
+
+| Yahoo timeframe | Requested fallback history | Method |
+| --- | --- | --- |
+| `1d` | Up to 730 days by default | Daily candles |
+| `1h` | Up to 729 days | Hourly candles |
+| `4h` | Up to 729 days | Four-hour UTC groups of four hourly candles |
+| `15m` | Up to 59 days | Fifteen-minute candles |
+
+The hourly and fifteen-minute requests include a one-day margin inside Yahoo's
+730-day and 60-day intraday limits. Incomplete four-hour groups are omitted.
+Yahoo cannot backfill two years of fifteen-minute candles. Later updates retain
+older cached Yahoo candles, so regular downloads can accumulate more history.
+
+To analyze Yahoo data, set `data.cache_dir` in your configuration to
+`data/raw/yfinance`. Research commands do not switch providers automatically.
+Keep the downloader's cache root at `data/raw`; otherwise it writes another
+`yfinance` subdirectory under the configured root. Use separate configurations
+for downloading and Yahoo-based research. Do not compare USD-based Yahoo results
+as if they used the same venue and quote currency as Binance USDT results.
+
+Run the downloader regression tests from the repository root:
+
+```bash
+python -m unittest discover -s tests -p test_data_loader.py
+```
 
 For a single timeframe or a common requested lookback:
 

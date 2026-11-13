@@ -27,9 +27,9 @@ SUPPORTED_TIMEFRAMES = ["1d", "4h", "1h", "15m"]
 
 DEFAULT_LOOKBACK_DAYS = {
     "1d": 730,   # 2 years daily (~730 bars)
-    "4h": 365,   # 1 year 4-hour (~2,190 bars)
-    "1h": 365,   # 1 year hourly (~8,760 bars)
-    "15m": 365   # 1 year 15-minute (~35,040 bars)
+    "4h": 730,
+    "1h": 730,
+    "15m": 730
 }
 
 
@@ -105,6 +105,36 @@ def get_top_50_symbols(
     return top_symbols
 
 
+def get_cached_symbols(
+    universe_file: str,
+    cache_dir: str,
+    quote: str = "USDT",
+    limit: int = 50
+) -> List[str]:
+    """Reuse saved symbols without claiming a fresh volume ranking."""
+    symbols = []
+    if os.path.exists(universe_file):
+        try:
+            with open(universe_file) as stream:
+                saved = json.load(stream)
+            symbols = [symbol for symbol in saved.get("symbols", []) if symbol.endswith(f"/{quote}")]
+        except (OSError, ValueError, AttributeError) as error:
+            logger.warning(f"Cannot read saved universe: {error}")
+    if not symbols:
+        for timeframe in SUPPORTED_TIMEFRAMES:
+            directory = os.path.join(cache_dir, timeframe)
+            if os.path.isdir(directory):
+                for filename in sorted(os.listdir(directory)):
+                    stem, extension = os.path.splitext(filename)
+                    if extension in {".csv", ".parquet"} and stem.endswith(f"_{quote}"):
+                        symbols.append(stem.replace("_", "/"))
+    symbols = list(dict.fromkeys(symbols))[:limit]
+    if not symbols:
+        raise ValueError("No saved symbol universe or matching cached pairs. Restore the universe file before using Yahoo fallback.")
+    logger.warning(f"Using {len(symbols)} saved symbols; this is not a current Binance volume ranking.")
+    return symbols
+
+
 def fetch_ohlcv_history(
     exchange: ccxt.binance,
     symbol: str,
@@ -125,6 +155,7 @@ def fetch_ohlcv_history(
     limit = 1000
     current_since = since_ms
 
+    incomplete = False
     while True:
         try:
             ohlcv = exchange.fetch_ohlcv(symbol, timeframe=timeframe, since=current_since, limit=limit)
@@ -139,9 +170,11 @@ def fetch_ohlcv_history(
             current_since = ohlcv[-1][0] + 1
             time.sleep(exchange.rateLimit / 1000 * 1.1)
 
+        except ccxt.NetworkError:
+            raise
         except Exception as e:
-            logger.warning(f"Error fetching OHLCV for {symbol} ({timeframe}) at {current_since}: {e}. Retrying in 2s...")
-            time.sleep(2)
+            logger.warning(f"Error fetching OHLCV for {symbol} ({timeframe}) at {current_since}: {e}.")
+            incomplete = True
             break
 
     if not all_ohlcv:
@@ -152,43 +185,136 @@ def fetch_ohlcv_history(
     df.drop_duplicates(subset=["timestamp"], inplace=True)
     df.sort_values("timestamp", inplace=True)
     df.reset_index(drop=True, inplace=True)
+    df.attrs["incomplete"] = incomplete
     return df
+
+
+def fetch_yfinance_history(
+    symbol: str,
+    timeframe: str = "1d",
+    lookback_days: Optional[int] = None
+) -> pd.DataFrame:
+    """Fetch Yahoo crypto USD candles without presenting them as Binance USDT data."""
+    import yfinance as yf
+
+    if timeframe not in SUPPORTED_TIMEFRAMES:
+        raise ValueError(f"Unsupported Yahoo timeframe: {timeframe}")
+    base, quote = symbol.split("/")
+    if quote not in {"USDT", "USD"}:
+        raise ValueError(f"Yahoo USD fallback does not support quote currency {quote}")
+    ticker = f"{base}-USD"
+    interval = "1h" if timeframe == "4h" else timeframe
+    requested_days = lookback_days if lookback_days is not None else DEFAULT_LOOKBACK_DAYS[timeframe]
+    if requested_days <= 0:
+        raise ValueError("Lookback must be positive")
+    max_days = 59 if interval == "15m" else 729 if interval == "1h" else requested_days
+    days = min(requested_days, max_days)
+    if days < requested_days:
+        logger.warning(f"Yahoo {ticker} [{timeframe}]: requesting {days} days instead of {requested_days} due to intraday history limits.")
+    now = datetime.now(timezone.utc)
+    history = yf.Ticker(ticker).history(
+        start=now - timedelta(days=days), end=now, interval=interval,
+        auto_adjust=False, actions=False, timeout=20
+    )
+    if history.empty:
+        logger.warning(f"Yahoo returned no candles for {ticker} [{timeframe}]. The symbol may be unavailable.")
+        return pd.DataFrame()
+    frame = history[["Open", "High", "Low", "Close", "Volume"]].rename(columns=str.lower).copy()
+    frame.index = pd.to_datetime(frame.index, utc=True)
+    frame = frame[~frame.index.duplicated(keep="last")].sort_index()
+    frame.dropna(subset=["open", "high", "low", "close", "volume"], inplace=True)
+    if timeframe == "4h":
+        grouped = frame.resample("4h", origin="epoch", label="left", closed="left")
+        counts = grouped["close"].count()
+        frame = grouped.agg({"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"})
+        frame = frame.loc[counts == 4]
+    frame.insert(0, "timestamp", frame.index.as_unit("ms").asi8)
+    frame["datetime"] = frame.index
+    frame["source"] = "yfinance"
+    frame["source_symbol"] = ticker
+    frame["quote_currency"] = "USD"
+    frame.reset_index(drop=True, inplace=True)
+    return frame
 
 
 def download_all_top_symbols(
     symbols: List[str],
     cache_dir: str = "data/raw",
     timeframe: str = "1d",
-    lookback_days: Optional[int] = None
+    lookback_days: Optional[int] = None,
+    provider: str = "auto"
 ) -> Dict[str, pd.DataFrame]:
     """
-    Downloads and caches historical data for all provided symbols into parquet files
-    under 'cache_dir/{timeframe}/{clean_name}.parquet'.
+    Downloads history and updates Parquet and CSV caches for all provided symbols
+    under 'cache_dir/{timeframe}/{clean_name}'.
     """
     if lookback_days is None:
         lookback_days = DEFAULT_LOOKBACK_DAYS.get(timeframe, 180)
+    if provider not in {"auto", "binance", "yfinance"}:
+        raise ValueError(f"Unsupported provider: {provider}")
 
     tf_dir = os.path.join(cache_dir, timeframe)
     os.makedirs(tf_dir, exist_ok=True)
 
-    exchange = get_binance_exchange()
+    exchange = None
+    if provider != "yfinance":
+        try:
+            exchange = get_binance_exchange()
+        except ccxt.BaseError as error:
+            if provider == "binance":
+                raise
+            logger.warning(f"Binance unavailable: {error}. Switching to Yahoo.")
+            provider = "yfinance"
     data_dict = {}
 
     for symbol in tqdm(symbols, desc=f"Fetching OHLCV [{timeframe}]"):
-        clean_name = symbol.replace("/", "_").replace(":", "_")
-        file_path = os.path.join(tf_dir, f"{clean_name}.parquet")
-
         try:
-            df = fetch_ohlcv_history(exchange, symbol, timeframe=timeframe, lookback_days=lookback_days)
+            source = "yfinance" if provider == "yfinance" else "binance"
+            df = pd.DataFrame()
+            if source == "binance":
+                try:
+                    df = fetch_ohlcv_history(exchange, symbol, timeframe=timeframe, lookback_days=lookback_days)
+                except ccxt.BaseError as error:
+                    if provider == "binance":
+                        raise
+                    logger.warning(f"Binance failed for {symbol} [{timeframe}]: {error}. Trying Yahoo.")
+                    if isinstance(error, ccxt.NetworkError):
+                        provider = "yfinance"
+                if provider != "binance" and (len(df) < 30 or df.attrs.get("incomplete", False)):
+                    logger.warning(f"Using Yahoo USD fallback for {symbol} [{timeframe}]; Binance and Yahoo caches remain separate.")
+                    source = "yfinance"
+            if source == "yfinance":
+                df = fetch_yfinance_history(symbol, timeframe=timeframe, lookback_days=lookback_days)
+                target_dir = os.path.join(cache_dir, "yfinance", timeframe)
+                cached_symbol = f"{symbol.split('/')[0]}/USD"
+            else:
+                target_dir = tf_dir
+                cached_symbol = symbol
+            clean_name = cached_symbol.replace("/", "_").replace(":", "_")
+            file_path = os.path.join(target_dir, f"{clean_name}.parquet")
+            csv_path = os.path.join(target_dir, f"{clean_name}.csv")
             if not df.empty and len(df) >= 30:
+                os.makedirs(target_dir, exist_ok=True)
+                if os.path.exists(file_path):
+                    cached = pd.read_parquet(file_path)
+                    df = pd.concat([cached, df], ignore_index=True)
+                elif os.path.exists(csv_path):
+                    cached = pd.read_csv(csv_path)
+                    df = pd.concat([cached, df], ignore_index=True)
+                df.drop_duplicates(subset=["timestamp"], keep="last", inplace=True)
+                df.sort_values("timestamp", inplace=True)
+                df.reset_index(drop=True, inplace=True)
+                df["datetime"] = pd.to_datetime(df["timestamp"], unit="ms", utc=True)
                 df.to_parquet(file_path, index=False)
-                data_dict[symbol] = df
+                df.to_csv(csv_path, index=False)
+                data_dict[cached_symbol] = df
+                logger.info(f"Saved {cached_symbol} [{timeframe}] from {source}: {len(df)} candles in '{target_dir}'.")
             else:
                 logger.warning(f"Insufficient data returned for {symbol} ({len(df)} candles).")
         except Exception as e:
             logger.error(f"Failed to fetch {symbol}: {e}")
 
-    logger.info(f"Successfully cached {len(data_dict)} symbol datasets in '{tf_dir}'.")
+    logger.info(f"Successfully cached {len(data_dict)} symbol datasets for [{timeframe}].")
     return data_dict
 
 

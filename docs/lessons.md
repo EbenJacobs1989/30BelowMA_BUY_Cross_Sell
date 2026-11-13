@@ -81,3 +81,31 @@ an open connection can prevent a test or process from removing the database file
 
 Use a closing context around SQLite transactions and verify that tests can clean up temporary
 database files on Windows.
+
+## L0004: Enable System Trust In Network Entry Points
+
+- Status: Active
+- Applicability: Python network CLIs on networks with certificates trusted by the operating system.
+- Promotion: Not promoted
+- Supersedes: None
+- Superseded by: None
+
+### Evidence
+
+The user's run of [the download CLI](../run_download.py) failed during Binance market
+loading with `CERTIFICATE_VERIFY_FAILED: self-signed certificate in certificate chain`.
+A runtime request reproduced the certificate failure with default Requests TLS.
+The same request completed TLS verification after `truststore.inject_into_ssl()`.
+The CLI now enables system trust before it creates Binance clients, as verified by
+a mocked four-timeframe run. A verified request to Binance market information then
+returned HTTP 503 with an `Access Denied` page. Network access remains blocked.
+
+### Learning
+
+An installed `truststore` dependency does not enable system trust by itself.
+A successful TLS handshake does not establish that the network permits API access.
+
+### Recommended Action
+
+Enable system trust in the application entry point before network client creation.
+Keep certificate verification enabled. Check TLS failures separately from HTTP access errors.
