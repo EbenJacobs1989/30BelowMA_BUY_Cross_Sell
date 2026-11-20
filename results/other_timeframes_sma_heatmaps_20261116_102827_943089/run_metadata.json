@@ -1,0 +1,14 @@
+{
+  "4h": {
+    "symbols": 50,
+    "combinations": 1500
+  },
+  "1h": {
+    "symbols": 50,
+    "combinations": 1500
+  },
+  "15m": {
+    "symbols": 50,
+    "combinations": 1500
+  }
+}

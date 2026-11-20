@@ -1,0 +1,33 @@
+{
+  "ma_type": "SMA",
+  "timeframe": "1d",
+  "ma_periods": [
+    20,
+    30,
+    50,
+    100,
+    150,
+    200
+  ],
+  "drop_pcts": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "target_metric": "sharpe_ratio",
+  "commission_bps": 7.5,
+  "slippage_bps": 5.0,
+  "source_directory": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d",
+  "symbols": 49,
+  "combinations": 1470,
+  "insufficient_history_cells": 50,
+  "limitations": [
+    "In-sample optimization, no holdout.",
+    "Trade-based pseudo-Sharpe, not daily mark-to-market Sharpe.",
+    "Only completed trades counted; open positions omitted.",
+    "Insufficient history shown as N/A, not zero.",
+    "No-trade cells retained; no optimum claimed for no-trade symbols."
+  ]
+}

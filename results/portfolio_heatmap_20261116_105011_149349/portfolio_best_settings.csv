@@ -1,0 +1,5 @@
+timeframe,ma_type,ma_period,drop_pct,symbols,symbols_with_sufficient_history,data_start,data_end,daily_records,initial_capital,final_equity,total_pnl_dollars,total_return_pct,max_drawdown_pct,portfolio_trades_count,win_rate_pct,profit_factor,sharpe_ratio
+1d,SMA,150,0.1,49,45,2024-11-09,2026-11-08,730,100000.0,228975.91,128975.91,128.98,57.02,79,83.54,2.9,0.92
+4h,SMA,100,0.1,50,50,2025-11-08,2026-11-08,366,100000.0,171932.7,71932.7,71.93,32.43,175,65.14,1.85,0.53
+1h,SMA,150,0.1,50,50,2026-08-10,2026-11-08,91,100000.0,145874.25,45874.25,45.87,4.79,78,73.08,3.35,0.95
+15m,SMA,150,0.1,50,50,2026-10-09,2026-11-08,31,100000.0,109915.22,9915.22,9.92,8.3,46,69.57,1.7,0.4

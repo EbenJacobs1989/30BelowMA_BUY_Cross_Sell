@@ -1,0 +1,1641 @@
+{
+  "ranking_metric": "total_return_pct",
+  "ranking_detail": "Highest unrounded final portfolio equity; first grid setting wins exact ties.",
+  "ma_type": "SMA",
+  "ma_periods": [
+    20,
+    30,
+    50,
+    100,
+    150,
+    200
+  ],
+  "drop_pcts": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "simulation_options": {
+    "initial_capital": 100000.0,
+    "max_position_size": 0.1,
+    "max_positions": 10,
+    "commission_bps": 7.5,
+    "slippage_bps": 5.0
+  },
+  "sources": {
+    "1d": [
+      {
+        "symbol": "AAVE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\AAVE_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "a4f826b5000de065417d7f10eaf6381fabd94db5b0d01c4f67202cb6428bf003"
+      },
+      {
+        "symbol": "ACT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\ACT_USDT.parquet",
+        "bars": 728,
+        "start": "2024-11-11 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "0cac95de33279dd939dd2d1cfb024e68520177a8f3c1bedb6a5e04147e0f1885"
+      },
+      {
+        "symbol": "ADA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\ADA_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "873218f38db11129d0678111324778ff9e3d417cb138a2bda79b43ca81683775"
+      },
+      {
+        "symbol": "ARB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\ARB_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "0e0ce891c930129cd40773d6999494852bd916a366eb3b0279509f256ccea49e"
+      },
+      {
+        "symbol": "AVAX/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\AVAX_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "6429672ee1fbe544eeccebda801793ff6ca3568734604b3a8936f43bd57928fe"
+      },
+      {
+        "symbol": "BCH/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\BCH_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "f8432baf9ecb01eb42545d02df87ace3368ac93418390b84f9082339bd46ca30"
+      },
+      {
+        "symbol": "BFUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\BFUSD_USDT.parquet",
+        "bars": 453,
+        "start": "2025-08-13 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "cacd38e48e02bb0f653210a4b8bf40474f240c275169d639bb65cd67ab0a95c1"
+      },
+      {
+        "symbol": "BMT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\BMT_USDT.parquet",
+        "bars": 601,
+        "start": "2025-03-18 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "c9ad98ef9fe3470304fcbd911a409f42b59d205d9c5f02cabdc9c1d2e3fb0543"
+      },
+      {
+        "symbol": "BNB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\BNB_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "2e80e4dd2ed694eb60ec3c788b3333a890d2ff47b61a62d681141cbc0a1e73e2"
+      },
+      {
+        "symbol": "BTC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\BTC_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "65ccccd2f3b08c4456bbb15da6c0c8d7c7f574f6c7cc9405e7fbcaddd8ebf07b"
+      },
+      {
+        "symbol": "CELO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\CELO_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "8d2515cca47701fc0d0334917b3d662a8b7c5cb1d8b68420413901f656169870"
+      },
+      {
+        "symbol": "CYBER/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\CYBER_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "853306c92fa538ceba40e131c782da4f6511d11edfce8b94d03d79f42e4a1823"
+      },
+      {
+        "symbol": "DOGE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\DOGE_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "722d450dac8132bb173b750f5989f18b36933d920b618abdb16a37680e1ace0c"
+      },
+      {
+        "symbol": "ENA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\ENA_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "f396a4442920cc4cab6ff154766420f8a83d47651b50f5eddfa70d52a84d5eee"
+      },
+      {
+        "symbol": "ERA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\ERA_USDT.parquet",
+        "bars": 480,
+        "start": "2025-07-17 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "6d201a44523f918a0d9c2857512bbead1257a8ee9fe729e2a57bf7e47a98a533"
+      },
+      {
+        "symbol": "ETH/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\ETH_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "7eb1b96823ee0dfdf8f179b87fb9c4a159ba8f82e83fc06daa31b2243a80d815"
+      },
+      {
+        "symbol": "FET/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\FET_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "edab97418203a99204d44789668186117927c40fca4dc30805106ae3eecd87a6"
+      },
+      {
+        "symbol": "GRAM/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\GRAM_USDT.parquet",
+        "bars": 130,
+        "start": "2026-07-02 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "7c354fa01a1965209e21f96d36c7f7d8fd215a04b93524775fa74baf89c83ff1"
+      },
+      {
+        "symbol": "HMSTR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\HMSTR_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "f714cb44405f1ccd97beab28328aab935c7708a4b0ad4ec3f40c989210b86dcb"
+      },
+      {
+        "symbol": "HOT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\HOT_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "412362086ee2490e49121ff6b06bafa68bed9fbdc6a47b8e3992059b63354f6c"
+      },
+      {
+        "symbol": "HYPE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\HYPE_USDT.parquet",
+        "bars": 46,
+        "start": "2026-09-24 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "00435a2bc0d585f884f14b8f4fcb7a5c3882e234222e7e1c0d36a57a3d31bbef"
+      },
+      {
+        "symbol": "INJ/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\INJ_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "7a246c2b657ada9d46583b2df259561b4e6c7c3baa755aea2b2fe44df49e6842"
+      },
+      {
+        "symbol": "LINK/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\LINK_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "df5bd9258b2d53df89e632a34a98974bc7cabd5aff9b8b7b9c2f8d4143adb9b1"
+      },
+      {
+        "symbol": "LTC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\LTC_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "a0385372e65144a597da1b406ad21ce4de8d05d1589f4dd735ac407a0fc6dc4a"
+      },
+      {
+        "symbol": "MET/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\MET_USDT.parquet",
+        "bars": 361,
+        "start": "2025-11-13 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "0aa4d8e42a5d2f2271a3a9a322cb2c083e5af5835b791afa453e3c00e3d8b0e0"
+      },
+      {
+        "symbol": "MITO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\MITO_USDT.parquet",
+        "bars": 437,
+        "start": "2025-08-29 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "e745192d36375825fc517518e047ea36f9d45e20fdad6ad85e718553110c8da6"
+      },
+      {
+        "symbol": "NEAR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\NEAR_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "03a1a6e7573c53f9e74a15c7c81b9169210feb2019a8deab8fe94df017018a6f"
+      },
+      {
+        "symbol": "ONE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\ONE_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "3dc87843919a4afadde7e87a2507c22f077f774210b2997d5f76e9d16a103bc6"
+      },
+      {
+        "symbol": "PEPE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\PEPE_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "228a33691d206dff5770a064db89e2db84bde755d267347d5163b36913c5bae6"
+      },
+      {
+        "symbol": "PUMP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\PUMP_USDT.parquet",
+        "bars": 424,
+        "start": "2025-09-11 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "51b0012cccc821a0a5ae8c730911be71c6b5ff4c601008a97b3a3ba8a45274bd"
+      },
+      {
+        "symbol": "QNT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\QNT_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "5f69ad38a77400b12b2afd1f2b4f7965a1176ddd975b424d9dfaea2f9ef7098c"
+      },
+      {
+        "symbol": "RLUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\RLUSD_USDT.parquet",
+        "bars": 291,
+        "start": "2026-01-22 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "c0787b5d7ffa9258242c0e0d239927b8a28974797b5f4f9d959da3847ef1f47b"
+      },
+      {
+        "symbol": "RSR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\RSR_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "fde71b045a5d974c7f4a1e55a6f94e3f91131a9797c15bb7a78244093f27c5b1"
+      },
+      {
+        "symbol": "SNDKB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\SNDKB_USDT.parquet",
+        "bars": 151,
+        "start": "2026-06-11 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "8ad65f359a89a4418f865f0da99a920af453f38fbebe1c782cbb5f281ab99c8b"
+      },
+      {
+        "symbol": "SOL/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\SOL_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "55b5ae9bbb341aa1a7b3d062684431de3c9f356199ed38556ce84b52aca66009"
+      },
+      {
+        "symbol": "SOXLB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\SOXLB_USDT.parquet",
+        "bars": 125,
+        "start": "2026-07-07 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "e3e48540f27b0c645ab2aa876208f3938ed4ed93f9fa287945a8f8882bdf8959"
+      },
+      {
+        "symbol": "SUI/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\SUI_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "85e97e0032926936b8ae506f6eae5a7c0013e51609ef356855251b49aa388a98"
+      },
+      {
+        "symbol": "TAO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\TAO_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "6834373ac46ab65d0bf60fa67c9d256fee04e99d883d00aec99e89dcea385e88"
+      },
+      {
+        "symbol": "TRUMP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\TRUMP_USDT.parquet",
+        "bars": 659,
+        "start": "2025-01-19 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "78860c3f29b7c6edeae6cee0a41294026a31f1ec4eababc29dda325fd2fff60c"
+      },
+      {
+        "symbol": "TRX/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\TRX_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "7ee71291e7ee98d866a317b2806e91c1f55f73d824c3e6856be624bc3115274d"
+      },
+      {
+        "symbol": "U/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\U_USDT.parquet",
+        "bars": 300,
+        "start": "2026-01-13 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "992785a249ffc0e0b07b4a7af9ff50349e9657cad37c9d69113d8c59db86498d"
+      },
+      {
+        "symbol": "UNI/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\UNI_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "69974d2d14006b5cfa04769bf733d9f9e58384858d3df0ef8cd83b30b275ae2d"
+      },
+      {
+        "symbol": "USD1/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\USD1_USDT.parquet",
+        "bars": 536,
+        "start": "2025-05-22 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "8dd1f1e252fc2fe25245e8023b2e5f09f4a18b8568b8cf34f7a2ed05e64cfc27"
+      },
+      {
+        "symbol": "WLD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\WLD_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "adcd45bada19cc4261c5237eec713d5e487e47efce0e93cafc3c08dfbc01632b"
+      },
+      {
+        "symbol": "XAUT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\XAUT_USDT.parquet",
+        "bars": 228,
+        "start": "2026-03-26 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "532d2c6c707a036a2edc4f13d12870974526364a2a397cfc5221df9560cc6c78"
+      },
+      {
+        "symbol": "XLM/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\XLM_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "0ffab1bbe2c494c106adc6a6d584410db092207efede07230285ae96e24ac74e"
+      },
+      {
+        "symbol": "XPL/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\XPL_USDT.parquet",
+        "bars": 410,
+        "start": "2025-09-25 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "116a12592e2fe2c86ce55a51e2e471c8c261ca1310b3e50b4d3d737c3136c381"
+      },
+      {
+        "symbol": "XRP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\XRP_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "b197c9536d017dca7935dc2272a26a3f23c86387add95288c51ccffbe27b83a4"
+      },
+      {
+        "symbol": "ZEC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1d\\ZEC_USDT.parquet",
+        "bars": 730,
+        "start": "2024-11-09 00:00:00+00:00",
+        "end": "2026-11-08 00:00:00+00:00",
+        "sha256": "b6a75233a08d361a0645a8f3f298031d15aa334631990866b668421a6cd3928f"
+      }
+    ],
+    "4h": [
+      {
+        "symbol": "AAVE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\AAVE_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "8217594a6ade09ca832d0f87369e66d3d3fb318d91aceea964616453775aee5b"
+      },
+      {
+        "symbol": "ACT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\ACT_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "c6a794de428583c4bff52ef94e351d3683be73f86d0107a50019f42d5fc9b47d"
+      },
+      {
+        "symbol": "ADA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\ADA_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "438982784b48a52997e90cf0d47542a873f412fcf1dd7dda7eef8e6eae1db81a"
+      },
+      {
+        "symbol": "ARB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\ARB_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "28c54ae2ec889a456dd647303a2196ee12c561369bcaa502695193b1e5c0bc2b"
+      },
+      {
+        "symbol": "AVAX/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\AVAX_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "b34954c52b0da345a47817cbec3ea8c4cc61cf98f5fc2e3ba57689f67afac380"
+      },
+      {
+        "symbol": "BCH/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\BCH_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "59427b62d177316ddb9b78a8bfd50b3afdb6340d961d52edcc173ceb596454f2"
+      },
+      {
+        "symbol": "BFUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\BFUSD_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "fbaae05fe4a5af72833eab6d4a11bd5579521d538ccf0467d500fcc9c25f428b"
+      },
+      {
+        "symbol": "BMT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\BMT_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "89214e38101ee5b0d03f535e12535c832a6dc2a033e4967350d03991301b5d83"
+      },
+      {
+        "symbol": "BNB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\BNB_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "14c684bff23fa63d54b0326f07677092f2b735833e4ba80ec43c4a52ff4b38fb"
+      },
+      {
+        "symbol": "BTC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\BTC_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "bc10fcfd65ed5934cfb1e645eb0cd54bff0e9cdd4eeedb273beb2b061096cdda"
+      },
+      {
+        "symbol": "CELO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\CELO_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "6143d6d9989370447f92310d135fe4c481a8deaee4fcefdc5127b0daf3a17d24"
+      },
+      {
+        "symbol": "CYBER/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\CYBER_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "b6eee73749d635d5822465c00d113586d04a37d05e7d1db36ec7856741d2f6ba"
+      },
+      {
+        "symbol": "DOGE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\DOGE_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "504d14bcf6a21ab03b3e6ebb003f6a9c960b61a7b6a6776f704f50d119822179"
+      },
+      {
+        "symbol": "ENA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\ENA_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "ff5459f333831a55d1efcbcf43834714f1c9d4adf9822f642c19694cc45c9847"
+      },
+      {
+        "symbol": "ERA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\ERA_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "af31a071548fb04e3620463b7dd7f7c3d620250e9c01b05d620dc97475853ee6"
+      },
+      {
+        "symbol": "ETH/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\ETH_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "cc2a24a3e585cfdb5839018a4d482695d02859db833063ad5efb56a1c0570a45"
+      },
+      {
+        "symbol": "FET/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\FET_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "4f283c524cc444998182aac0a716bef7762bdbd6c07bd4cbfba347ae29d3a87c"
+      },
+      {
+        "symbol": "GRAM/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\GRAM_USDT.parquet",
+        "bars": 777,
+        "start": "2026-07-02 08:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "093eb2871b22e04e2fdc77e7a2e5d71eac044e2eb13b0a4008cbf0386ba36dc0"
+      },
+      {
+        "symbol": "HMSTR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\HMSTR_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "c601f26f6f14699c20eac9005a5b1b202da41e451870e4d49799f9032ea97f0e"
+      },
+      {
+        "symbol": "HOT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\HOT_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "fa9a6a461b890d1738e05ce9ac17f09eab8212ec64d9eada74b7e05461f0783b"
+      },
+      {
+        "symbol": "HYPE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\HYPE_USDT.parquet",
+        "bars": 273,
+        "start": "2026-09-24 08:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "e6359087bc0dc71a48021811a317a0d8ca182fa4351756d1c3db6a9d7656ed6d"
+      },
+      {
+        "symbol": "INJ/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\INJ_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "89cda5f715f86a650a4a806156a9601b16be36b4c7caac0e65c5794399f82518"
+      },
+      {
+        "symbol": "LINK/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\LINK_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "74c466b76c72c1fc7b77a1903b2967d7ee5ace3cdcf09d081949d8c5a3f54c8e"
+      },
+      {
+        "symbol": "LTC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\LTC_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "b46cbf13b572db5eae513c5e39a881d78a6bba8da03a32e3736f2bef8bda37fc"
+      },
+      {
+        "symbol": "MET/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\MET_USDT.parquet",
+        "bars": 2162,
+        "start": "2025-11-13 12:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "f5aa67a6d9a8b638b753410d10c8facfc3335f48814e8a6be474380163dcfae7"
+      },
+      {
+        "symbol": "MITO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\MITO_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "804703cf2491b79f99058c6518d94d6b0244181035d42c7bcdddec51ac2ecb57"
+      },
+      {
+        "symbol": "NEAR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\NEAR_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "8b22e31673dcc0c7188b8eb69018d0107efda8d1b87a2705eb628517f4f724e0"
+      },
+      {
+        "symbol": "ONE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\ONE_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "18ac322cf0166176e9e745d3d2931e00ed56910dde287f90c70ab0ceeef02fc1"
+      },
+      {
+        "symbol": "PEPE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\PEPE_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "5343441c4c4ae2b6ea730da4ef90ef073d7be0b3227dba3f4347ca98e04ab0f0"
+      },
+      {
+        "symbol": "PUMP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\PUMP_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "124b85f1c35ec7b457fbd94cf1b52c222f3b64eda09252a46d10b8dff93f9717"
+      },
+      {
+        "symbol": "QNT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\QNT_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "6f6bff4aecf6ca2a8944878b916164b0550ed75fd896a3380a1e86552b778261"
+      },
+      {
+        "symbol": "RLUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\RLUSD_USDT.parquet",
+        "bars": 1743,
+        "start": "2026-01-22 08:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "cdf0c94b92f7a968b9ce05d1a6f29bde3dcb4bf9d90ed6e4b3975a6b3ac14561"
+      },
+      {
+        "symbol": "RSR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\RSR_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "faa43adf0905370beeb3122675931cee284546ae26ec70305595f34f25d9d4f1"
+      },
+      {
+        "symbol": "RWUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\RWUSD_USDT.parquet",
+        "bars": 159,
+        "start": "2026-10-13 08:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "d7b4a6fc56cc3ffb9803fa1f728cd79fe9180b765ad487c7a43364fe4b4bc94c"
+      },
+      {
+        "symbol": "SNDKB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\SNDKB_USDT.parquet",
+        "bars": 901,
+        "start": "2026-06-11 16:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "8b13663e0fbc41a1ed1c4183f318293ec0401e076aaa442e1e0cb4665360d9bf"
+      },
+      {
+        "symbol": "SOL/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\SOL_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "396a76d007b7b95278008ff600ab5975ab90e93e9a0e012d632d2411dac0b738"
+      },
+      {
+        "symbol": "SOXLB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\SOXLB_USDT.parquet",
+        "bars": 746,
+        "start": "2026-07-07 12:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "0ffa4b2f52a28611377257523154509f0ed85e1a3e71f09f1109592e5410e37b"
+      },
+      {
+        "symbol": "SUI/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\SUI_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "ded532faf769afa5c471ae84721a2e8219a4840592a5c6085296d1f6f00ed853"
+      },
+      {
+        "symbol": "TAO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\TAO_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "5a5e95d7bff2fe635553b9d299ffb8233e327cd96523057a16751bb8c465a256"
+      },
+      {
+        "symbol": "TRUMP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\TRUMP_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "1885c9ccfd63f3ac1a47a7c5ba85a4a0cdb7be3e3f32b36bb9a24aa27401f4e9"
+      },
+      {
+        "symbol": "TRX/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\TRX_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "14e1612ddaa57de8fdd9c72f8becace72f9e054bc47ea3110f08aa7fc14b2521"
+      },
+      {
+        "symbol": "U/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\U_USDT.parquet",
+        "bars": 1797,
+        "start": "2026-01-13 08:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "81727e65a8f214344419e161560eb1a98601b04628fa156d1f2a911fc5ad75fd"
+      },
+      {
+        "symbol": "UNI/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\UNI_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "31b6fe734b8b0b31bfff07f2d2b13808420d609cca1eadc4c15fa595a832ae8d"
+      },
+      {
+        "symbol": "USD1/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\USD1_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "f30f808b814da1c10c2b61d20c71458bff7987f0df1522865b28c03d2aaeaa96"
+      },
+      {
+        "symbol": "WLD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\WLD_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "255dafadd17aaef11629bd4dbe0a87ddad744667c91b33b37171efe9f7355af2"
+      },
+      {
+        "symbol": "XAUT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\XAUT_USDT.parquet",
+        "bars": 1364,
+        "start": "2026-03-26 12:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "66ae70201a1b46109cd7afcb1d17d404048ff6481415aecece7e0a9fe6a2a6fc"
+      },
+      {
+        "symbol": "XLM/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\XLM_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "669c7a9891db412b600414ba3505f28ac1320d6ce3878239bf14e8ab3913d748"
+      },
+      {
+        "symbol": "XPL/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\XPL_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "9d4a8a3f6d57edf26a7486e7901aab9e477883f0193940542dfc0e1b78da48e0"
+      },
+      {
+        "symbol": "XRP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\XRP_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "98153faa0100809d0b3e6dfeacef5f91c2f4781281cd83a002e9e048005311e7"
+      },
+      {
+        "symbol": "ZEC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\4h\\ZEC_USDT.parquet",
+        "bars": 2190,
+        "start": "2025-11-08 20:00:00+00:00",
+        "end": "2026-11-08 16:00:00+00:00",
+        "sha256": "a0795f11676690c3d35c047e1a5b0e9e6025514c54b72283947065b90acf6fce"
+      }
+    ],
+    "1h": [
+      {
+        "symbol": "AAVE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\AAVE_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "f54b36ce8e3ecbf3bffeecd875540c58083e88effbb4a5f0cf73f1abacf58bb4"
+      },
+      {
+        "symbol": "ACT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\ACT_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "3e254b4c304ca757b643107e0e668118ee8bd71ad84a66b810676895e1b0f08d"
+      },
+      {
+        "symbol": "ADA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\ADA_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "f8cc439c526df7a3a2ab5d29e3665f307786031ef2e3bc1104dd79ea45b274b2"
+      },
+      {
+        "symbol": "ARB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\ARB_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "0adc353b3bbeabad9cf809e2cbbb6bbfb5be53ccbf8d40bcf4f046c0880dbd19"
+      },
+      {
+        "symbol": "AVAX/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\AVAX_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "7fbf7232bc10577380a49a92199e50ebbdce9c8f54094c70f44661efa8e9628b"
+      },
+      {
+        "symbol": "BCH/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\BCH_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "f590e4eee5f9c0e1f77070a5f08eeca81daeb660fead6e4e583b94affdde9a80"
+      },
+      {
+        "symbol": "BFUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\BFUSD_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "db1ad2cbe6b772f9b63a71c35b1c77646f101ec24637d67431aac03e2fb16963"
+      },
+      {
+        "symbol": "BMT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\BMT_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "6a485885276d08c68bd8fe404bf19aecc1ee58856ac2fccf9ee75d8a45373acc"
+      },
+      {
+        "symbol": "BNB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\BNB_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "31659462c7a770d113e002d11455297483c8938870205da9aae3f677b1badd73"
+      },
+      {
+        "symbol": "BTC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\BTC_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "c80b068d5523ef685fd6d74e7e87e0764e32f823ccfbd83b0356af5fd71c74df"
+      },
+      {
+        "symbol": "CELO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\CELO_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "e669028c5c7b7643c13d6a9e38ab86106ab18ab0ea50b51d4cd28ca6603bd820"
+      },
+      {
+        "symbol": "CYBER/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\CYBER_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "b5864fef2fea290e070d3ec8b09e00618b4ea225561bcafd04e2e53d3fcf5d63"
+      },
+      {
+        "symbol": "DOGE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\DOGE_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "12d49c0b112b09b085bec9cea76c39bb3a917a0fdecafeed2f4827b0bf688f56"
+      },
+      {
+        "symbol": "ENA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\ENA_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "ea1101010dccf5d614d507838ec7cfc1778e9fc0bc6dd64fbb808e852708f527"
+      },
+      {
+        "symbol": "ERA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\ERA_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "c71353b97044e385a4490b5b77607e65f7170e0dab7d86c7c976055665b204d0"
+      },
+      {
+        "symbol": "ETH/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\ETH_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "2f3c405b2f604ae24531bf8e14471333c68df10bd33c0032d9b5969fefa93cad"
+      },
+      {
+        "symbol": "FET/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\FET_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "88d2edc6e630e6e186076bc9ff1ba7160e637267aac0a83b6c1e040fe864c94a"
+      },
+      {
+        "symbol": "GRAM/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\GRAM_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "87a997cff22e45da49640d3f196035bc17136d5a4d7752fa37cc647391690da3"
+      },
+      {
+        "symbol": "HMSTR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\HMSTR_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "cb3cc3091bbc45f8c28a07a5d8ffba5b1ec704b3619e8d68d131fa4af521ec20"
+      },
+      {
+        "symbol": "HOT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\HOT_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "2a01fb8f93f14c5557130c8534e74fecc09100740b082214b658852645640618"
+      },
+      {
+        "symbol": "HYPE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\HYPE_USDT.parquet",
+        "bars": 1089,
+        "start": "2026-09-24 11:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "1c0360f4911f662b03535d696aac9b1960a7c5e86e7e670e26f56c996e86405d"
+      },
+      {
+        "symbol": "INJ/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\INJ_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "328a657f2053fb85b490147a26392a65302b125ee2ce0c657c9998513de61dc2"
+      },
+      {
+        "symbol": "LINK/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\LINK_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "b903f030a1ace9e91392ef00246da268038e592a9a1702215ec7686c72fa4b0d"
+      },
+      {
+        "symbol": "LTC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\LTC_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "da166cd073ae0c5c615a60b89984c30f50c53b914449ba7b4e35d2519e47638b"
+      },
+      {
+        "symbol": "MET/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\MET_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "5416b5199f61d2c08d91ece250a5d8dcab25e7cd38e2130746b4641c2de09630"
+      },
+      {
+        "symbol": "MITO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\MITO_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "b8f4f99119ca6674b6ffafeedaee563275d2986a5fb146b77200e1ca20c4ea6e"
+      },
+      {
+        "symbol": "NEAR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\NEAR_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "da1fb4bf655029fb8b2bee0595481a0b4031a796769a9a583092101fa7b7c98a"
+      },
+      {
+        "symbol": "ONE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\ONE_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "6917c518c6e03add05f22a8699394e5be810d8c499a1289b7288d4b4d7e93001"
+      },
+      {
+        "symbol": "PEPE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\PEPE_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "f58c0209eac3e238c1272cdd1739b2ae540b6e5e26aec47a118211ff6ca9eaf9"
+      },
+      {
+        "symbol": "PUMP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\PUMP_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "42ba080828ff5e9693175411c41b9da350fe8df321ac9eac3b23df8ab44d2d19"
+      },
+      {
+        "symbol": "QNT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\QNT_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "c65f2ed30be482430597f4b6170da3a8638e0ec768f8a5d140f24b0a48d3de88"
+      },
+      {
+        "symbol": "RLUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\RLUSD_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "b56c826f827786a9a9a3131fbaf4aaa16bb1822e0a8cc314a5a5bd896ec6a4c0"
+      },
+      {
+        "symbol": "RSR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\RSR_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "6ca3f5494a590444ad7a3e882c966eb5849ad162ac0b5ab77dfa8e376fc7963b"
+      },
+      {
+        "symbol": "RWUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\RWUSD_USDT.parquet",
+        "bars": 636,
+        "start": "2026-10-13 08:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "efd49d95474bc4b3e516f32606a800110288d11d0c912e2f6bba7949c763afb5"
+      },
+      {
+        "symbol": "SNDKB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\SNDKB_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "a5d9d8bc16bf5c90f5edb8fa66f2ddc17425be3c0f8c62957ed2e523ff330551"
+      },
+      {
+        "symbol": "SOL/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\SOL_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "d8de3b48d101cae7fc25b95ddec5cf2cbd6f24ccdee2e5e99da661c50520b5ac"
+      },
+      {
+        "symbol": "SOXLB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\SOXLB_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "88d5d8b0f0e8bd530c9d3a1cb4003f214a282cba10749ed8ed4bbd6697406f08"
+      },
+      {
+        "symbol": "SUI/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\SUI_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "fd1f310b46811dce3115b102bdd440d4bc36fccd0f186c919370632f624eefac"
+      },
+      {
+        "symbol": "TAO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\TAO_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "2a2325b8e1b4544f22d65a30969d9d1a83daf0b5b23f9ce99ee4a61ff26f4389"
+      },
+      {
+        "symbol": "TRUMP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\TRUMP_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "ca8caa1b31a2335ed03e405cc3af5241af7fc646b86c0e9acdacd643d09b6325"
+      },
+      {
+        "symbol": "TRX/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\TRX_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "bc405f32de39674dd6d90835175f4ed799bc9ff79df9bdb7d8af121b06fd9673"
+      },
+      {
+        "symbol": "U/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\U_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "9d6b3b88f9ca28166ad49d282e57c92c72508f0ccedbe9cb76499cd9005dd94c"
+      },
+      {
+        "symbol": "UNI/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\UNI_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "fb87beaa40616fdd2a16177f6ec9b7b0f1e6a7726ac8557c75c5bfdd56f2cd24"
+      },
+      {
+        "symbol": "USD1/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\USD1_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "67e59f6807334ea19611f8cbf582718ff8be8811e766d617f71e04a7db34f8b9"
+      },
+      {
+        "symbol": "WLD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\WLD_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "881e4c4bb6008b119798c9b996fd21cbea3d13419cfdebe07b1e275da2e795ab"
+      },
+      {
+        "symbol": "XAUT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\XAUT_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "54535cd89c8eee157227648ad3b82b287312cfa249687eb28af189c3eb646421"
+      },
+      {
+        "symbol": "XLM/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\XLM_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "f6c89321a209ed46fed048a4cf75285b4259210e03d56b2a99bd6debb622693f"
+      },
+      {
+        "symbol": "XPL/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\XPL_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "f4030420a10ff46a49ce4d58984a416e828a6524c155721320e39e58e6a2c60b"
+      },
+      {
+        "symbol": "XRP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\XRP_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "9c2bcd4a9f03db6515d6dcc6e4bdc3dd7a03daa740efcb71a91017e64fcee562"
+      },
+      {
+        "symbol": "ZEC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\1h\\ZEC_USDT.parquet",
+        "bars": 2160,
+        "start": "2026-08-10 20:00:00+00:00",
+        "end": "2026-11-08 19:00:00+00:00",
+        "sha256": "a23e21bb2f0fb5866808ed81c779c92837188dc954328411c68e18c772328b91"
+      }
+    ],
+    "15m": [
+      {
+        "symbol": "AAVE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\AAVE_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "cd88b56b460fe60e90d970ec92a2252e390814b129ac39957d8dde5be14009e7"
+      },
+      {
+        "symbol": "ACT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\ACT_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "f7227fc6edb84062b0187b9fe98ce75c307cc3d14e8014150fdf31e4a0b5a17d"
+      },
+      {
+        "symbol": "ADA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\ADA_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "9fa92dcd48ee4e70c1f721bbc82c4cce5329b86e7b9802fb6abca0f1c55c7e60"
+      },
+      {
+        "symbol": "ARB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\ARB_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "393756b6be694b85d0a32ccfa70dbec8b1b97baccbf12d8f50a615a9e03c4407"
+      },
+      {
+        "symbol": "AVAX/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\AVAX_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "809d280afcf939c3296690e174f1b8942c333f2e5ab64a496886ba2ffbf7d960"
+      },
+      {
+        "symbol": "BCH/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\BCH_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "6954d46fed3769004eb283b19ff6f8f3a47f1733b34af4bdd46562458d2e881c"
+      },
+      {
+        "symbol": "BFUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\BFUSD_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "a455607a17db3f2cfe18b65f22cf3cd08cf3953aedbc6469505f314a05865cf7"
+      },
+      {
+        "symbol": "BMT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\BMT_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "a7f281f47ae679425f8ed4eac801550f6a3109de86b2c6848dca3972bb4db8c6"
+      },
+      {
+        "symbol": "BNB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\BNB_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "003437eb55a548b78fc9feb0c0f9059c367dec77ea0e69f46f0da9ef4c1fe279"
+      },
+      {
+        "symbol": "BTC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\BTC_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "4ba6473223606027a6fb0219013a014dd58214e6fb22f22d7a990d47695df884"
+      },
+      {
+        "symbol": "CELO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\CELO_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "77cc674eaba627e1a9c38316c03da38f07c55276602d06f9ac85d26fef5196af"
+      },
+      {
+        "symbol": "CYBER/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\CYBER_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "9ef290111e30a805391cf43b63213b32ca3c099bacb0d21a91eb4c13d130b104"
+      },
+      {
+        "symbol": "DOGE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\DOGE_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "fcb41d038f24df57a34c93f0dbffe613a7d68b0c07c8921c990434257b1c1584"
+      },
+      {
+        "symbol": "ENA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\ENA_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "397b1bbf9063144f45783b255e0d76099a4e06645d82255ecd0fd4e3d8aaf34a"
+      },
+      {
+        "symbol": "ERA/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\ERA_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "7bbd0f1290693873b50cd41f5fd9b65db85432a27af07495746811dddb7ca0df"
+      },
+      {
+        "symbol": "ETH/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\ETH_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "960f75ab95c0c52ae3363b48ced5e45975dd74fa7a0a8e1ea21a95916d5e601c"
+      },
+      {
+        "symbol": "FET/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\FET_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "8c778498ae640c42277ef7b17485ad282f1b8a88afad8ec7cf07efe0e9574d4a"
+      },
+      {
+        "symbol": "GRAM/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\GRAM_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "f737c5318be0c62386d75d194130466a273b0546a5f93b964099b48c167833b8"
+      },
+      {
+        "symbol": "HMSTR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\HMSTR_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "ec69d4e5bea78076cec3777f64780b4d24bd6250c9bcd8edcc3dd6cbc9355336"
+      },
+      {
+        "symbol": "HOT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\HOT_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "12d9c26e76327f7845530cf5387591385059d5f77a65bf18036e7cd38230784e"
+      },
+      {
+        "symbol": "HYPE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\HYPE_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "3f58c56be52a7fa684d02064bf047333cd4ff9249e657f1dd3ecce685b3ca839"
+      },
+      {
+        "symbol": "INJ/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\INJ_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "a27250a9d3a2d133e0e7372d51e4b42a385445154945a728ea0d48699e38315c"
+      },
+      {
+        "symbol": "LINK/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\LINK_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "6ee7c55f4f25230c2704df8487cb9bce6544c947e735f0002dcafcdaf1518e28"
+      },
+      {
+        "symbol": "LTC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\LTC_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "4a4a3c75758e66da9f24071816140f585c514b65ec21ac66369a3c20cdf3b025"
+      },
+      {
+        "symbol": "MET/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\MET_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "f50f67c457f00d9c47b8abe1b9435f999b9fe019cd10ded61aa78235631e5d9a"
+      },
+      {
+        "symbol": "MITO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\MITO_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "824105c08915a8b19f23b43b04ae2ab2c3ac731f24511431e2b78d2bfd4ec280"
+      },
+      {
+        "symbol": "NEAR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\NEAR_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "e0154578572038e659b0adf4f8558c1c1da8b1c9650f62565dec0306741554aa"
+      },
+      {
+        "symbol": "ONE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\ONE_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "09148ac0930c53552c93623d025f8e0347ca113689957366a18f2ea935832c45"
+      },
+      {
+        "symbol": "PEPE/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\PEPE_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "3cef9f68906f4357e1095be013ed92221598dffd6cb8d2ffbfc618149b996fb6"
+      },
+      {
+        "symbol": "PUMP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\PUMP_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "6b5d23fca36588ba885e083d3c9c38eef71c9e6869fd3d36e7b44d78dbb1d1f5"
+      },
+      {
+        "symbol": "QNT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\QNT_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "4fb5f33b9baaef32f3c7da3d1a5a7e29e1180a330fed1c65b3a406a5c21a5bd8"
+      },
+      {
+        "symbol": "RLUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\RLUSD_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "67638849404729d11466d3d9ab9c7b3cdc1dbdd2be2fe0b68e3dabe4235d83a4"
+      },
+      {
+        "symbol": "RSR/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\RSR_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "d9b51b5465c9d6e29d6d6c24ce6c3b8fe5bcc7b133895659f5876a9deaabb637"
+      },
+      {
+        "symbol": "RWUSD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\RWUSD_USDT.parquet",
+        "bars": 2542,
+        "start": "2026-10-13 08:00:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "5ece7c7d7b8e86e8430751051ed6a7ec7a5393ea6e7689f2e8887682659e2214"
+      },
+      {
+        "symbol": "SNDKB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\SNDKB_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "008dd379b23cfbb596bcf73ea4ae0741faff6cfbb7251313d0e1381cecf8caee"
+      },
+      {
+        "symbol": "SOL/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\SOL_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "5a91fac01a2500f16585f78e0f5a46d3972c82716dec6e2fd96671c3383d6eb5"
+      },
+      {
+        "symbol": "SOXLB/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\SOXLB_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "07d0b6cc0b17a80f17b38815e6be427227097fdbb2df45f60a2565e93bda1f43"
+      },
+      {
+        "symbol": "SUI/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\SUI_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "ebd6148e58de8020c74faa4a22ea8fd68a3639e62d23b76d349e91bbbb4a7d42"
+      },
+      {
+        "symbol": "TAO/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\TAO_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "9ebba351cca5fa952109478af38d6db52aad73f2eabae2d35efefb4561f7cf10"
+      },
+      {
+        "symbol": "TRUMP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\TRUMP_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "c7730a1ef8e865ec813264f83c19302b60ef6d5ea792c0f1cc47c46782a3a93e"
+      },
+      {
+        "symbol": "TRX/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\TRX_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "a988b8952e4959de378aae192bfe7c185f1eae15d0b7a1eae12c71f4abc31552"
+      },
+      {
+        "symbol": "U/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\U_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "b808f2729aa01e24306ef141b11a921ee1020688d34d0fc800452fb0e60091e1"
+      },
+      {
+        "symbol": "UNI/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\UNI_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "e2f872059173130d34ff4558a497448eb33d27b7f382054dc6e54877f8541976"
+      },
+      {
+        "symbol": "USD1/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\USD1_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "4708193cc307f4dfa15ec57e902065c2e46968aea40c5d7dbda5c9e0f64ca000"
+      },
+      {
+        "symbol": "WLD/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\WLD_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "d7d147cd1040f5525904b40ea8f5ce0c19f171fad57ca828cd0ae35012755d12"
+      },
+      {
+        "symbol": "XAUT/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\XAUT_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "b34dfe45a90e1fbeb66e6d207e68f2ea8d3e35fff0a1a5b357d4550677482108"
+      },
+      {
+        "symbol": "XLM/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\XLM_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "9a0bb17f8f9f1211ea11a69a94f8b7b1d28cd385ca694fc6367f7ee59bb89404"
+      },
+      {
+        "symbol": "XPL/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\XPL_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "20a4cafde99e3a307aa11c487ea39f8f297726be857d7f2c912a2d12832fbc5d"
+      },
+      {
+        "symbol": "XRP/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\XRP_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "e84b4e1bf68a06c8b417785bda41f1345c14d9c515f2332a6fd342a884616153"
+      },
+      {
+        "symbol": "ZEC/USDT",
+        "path": "C:\\Users\\jaco238653\\OneDrive - Hatch LTD\\Documents\\Python\\30BelowMA_BUY_Cross_Sell\\data\\raw\\15m\\ZEC_USDT.parquet",
+        "bars": 2880,
+        "start": "2026-10-09 19:30:00+00:00",
+        "end": "2026-11-08 19:15:00+00:00",
+        "sha256": "62edfccb8e281c8669fed7427fdc8e3e893274c444a16bd099c578e70daea2e3"
+      }
+    ]
+  },
+  "limitations": [
+    "In-sample optimization, no holdout.",
+    "Uses existing run_multi_asset_portfolio without changing its accounting or execution.",
+    "Calendar-day event processing loses intraday execution order.",
+    "Competing entries are sorted by future realized trade return: look-ahead bias.",
+    "Only completed candidate trades enter simulation; open-ended trades omitted.",
+    "Missing per-symbol daily prices fall back to entry price in existing simulator.",
+    "Sharpe and profit factor are unweighted trade metrics, not dollar-weighted equity metrics.",
+    "Trade pseudo-Sharpe uses 365/bars without intraday annualization.",
+    "Profit factor is capped to 99 when profits exist without losses.",
+    "Cached symbols and historical windows vary across timeframes; returns are not directly comparable."
+  ]
+}
